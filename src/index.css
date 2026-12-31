@@ -93,15 +93,16 @@
   border-color: var(--border-strong);
 }
 
-/* Interactive category capsule pills: desktop hover + mobile/tablet touch feedback */
+/* Interactive category capsule pills: emerald-to-gold spectrum + desktop hover + touch */
 .category-pill {
   background-color: var(--bg-glass);
-  border-color: var(--border-subtle);
+  border-color: var(--pill-border-rest, var(--border-subtle));
   color: var(--text-secondary);
   backdrop-filter: blur(8px);
   -webkit-backdrop-filter: blur(8px);
   -webkit-tap-highlight-color: transparent;
   transition: transform 220ms cubic-bezier(0.22, 1, 0.36, 1),
+    background 220ms ease,
     background-color 220ms ease,
     border-color 220ms ease,
     color 220ms ease,
@@ -109,42 +110,55 @@
 }
 
 .category-pill:hover {
-  transform: translateY(-2.5px) scale(1.03);
-  background-color: var(--accent-soft);
-  border-color: var(--accent);
-  color: var(--accent-text);
-  box-shadow: 0 8px 20px -8px rgba(16, 185, 129, 0.42);
+  transform: translateY(-3px) scale(1.04);
+  background-color: var(--pill-soft-bg, var(--accent-soft));
+  border-color: var(--pill-accent, var(--accent));
+  color: var(--pill-light-hover-text, var(--accent-text));
+  box-shadow: 0 10px 24px -8px var(--pill-glow, rgba(16, 185, 129, 0.45));
+}
+
+[data-theme="monetin"] .category-pill:hover {
+  color: var(--pill-accent, var(--accent-text));
 }
 
 .category-pill:active,
 .category-pill.is-touched {
   transform: scale(0.95);
-  background-color: var(--accent-soft);
-  border-color: var(--accent);
-  color: var(--accent-text);
-  box-shadow: 0 0 0 3px rgba(16, 185, 129, 0.22);
+  background-color: var(--pill-soft-bg, var(--accent-soft));
+  border-color: var(--pill-accent, var(--accent));
+  color: var(--pill-light-hover-text, var(--accent-text));
+  box-shadow: 0 0 0 3px var(--pill-soft-bg, rgba(16, 185, 129, 0.24));
+}
+
+[data-theme="monetin"] .category-pill:active,
+[data-theme="monetin"] .category-pill.is-touched {
+  color: var(--pill-accent, var(--accent-text));
 }
 
 .category-pill-active {
-  background-color: var(--pill-active-bg);
-  border-color: var(--pill-active-bg);
-  color: var(--pill-active-text);
-  box-shadow: 0 8px 22px -8px rgba(16, 185, 129, 0.42);
+  background: linear-gradient(135deg, var(--pill-grad-from, #10B981), var(--pill-grad-to, #059669));
+  border-color: var(--pill-accent, var(--accent));
+  color: var(--pill-active-fg, #041A12);
+  font-weight: 600;
+  box-shadow: 0 10px 24px -8px var(--pill-glow, rgba(16, 185, 129, 0.48));
 }
 
-.category-pill-active:hover {
-  transform: translateY(-2px) scale(1.02);
-  background-color: var(--pill-active-bg);
-  border-color: var(--accent);
-  color: var(--pill-active-text);
-  box-shadow: 0 10px 24px -8px rgba(16, 185, 129, 0.55);
+.category-pill-active:hover,
+[data-theme="monetin"] .category-pill-active:hover {
+  transform: translateY(-2.5px) scale(1.03);
+  background: linear-gradient(135deg, var(--pill-grad-from, #10B981), var(--pill-grad-to, #059669));
+  border-color: var(--pill-accent, var(--accent));
+  color: var(--pill-active-fg, #041A12);
+  box-shadow: 0 12px 28px -8px var(--pill-glow, rgba(16, 185, 129, 0.6));
 }
 
 .category-pill-active:active,
-.category-pill-active.is-touched {
+.category-pill-active.is-touched,
+[data-theme="monetin"] .category-pill-active:active,
+[data-theme="monetin"] .category-pill-active.is-touched {
   transform: scale(0.96);
-  background-color: var(--pill-active-bg);
-  color: var(--pill-active-text);
+  background: linear-gradient(135deg, var(--pill-grad-from, #10B981), var(--pill-grad-to, #059669));
+  color: var(--pill-active-fg, #041A12);
 }
 
 .no-scrollbar {
