@@ -1,7 +1,8 @@
-import React from 'react';
+import React, { useState } from 'react';
 
 export default function CategoryNav({ categories, activeCategory, onSelectCategory }) {
   const items = [{ id: 'unggulan', nama: 'Unggulan' }, ...categories];
+  const [touchedId, setTouchedId] = useState(null);
 
   return (
     <div className="pt-1 pb-2">
@@ -12,10 +13,14 @@ export default function CategoryNav({ categories, activeCategory, onSelectCatego
         >
           {items.map((item) => {
             const isActive = activeCategory === item.id;
+            const isTouched = touchedId === item.id;
             return (
               <button
                 key={item.id}
                 type="button"
+                onTouchStart={() => setTouchedId(item.id)}
+                onTouchEnd={() => setTouchedId(null)}
+                onTouchCancel={() => setTouchedId(null)}
                 onClick={(e) => {
                   onSelectCategory(item.id);
                   e.currentTarget.scrollIntoView({
@@ -25,12 +30,10 @@ export default function CategoryNav({ categories, activeCategory, onSelectCatego
                   });
                 }}
                 aria-pressed={isActive}
-                className="shrink-0 rounded-full px-4 py-1.5 text-sm font-medium border transition-all duration-200 cursor-pointer whitespace-nowrap"
-                style={{
-                  backgroundColor: isActive ? 'var(--pill-active-bg)' : 'transparent',
-                  borderColor: isActive ? 'var(--pill-active-bg)' : 'var(--border-subtle)',
-                  color: isActive ? 'var(--pill-active-text)' : 'var(--text-secondary)',
-                }}
+                className={`category-pill shrink-0 rounded-full px-4 py-1.5 text-sm font-medium border cursor-pointer whitespace-nowrap select-none focus:outline-none focus-visible:ring-2 ${
+                  isActive ? 'category-pill-active' : ''
+                } ${isTouched ? 'is-touched' : ''}`}
+                style={{ '--tw-ring-color': 'var(--accent)' }}
               >
                 {item.nama}
               </button>
