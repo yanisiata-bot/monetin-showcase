@@ -6,66 +6,79 @@ const PILL_SPECTRUM = [
     accent: '#10B981',
     gradFrom: '#10B981',
     gradTo: '#059669',
-    softBg: 'rgba(16, 185, 129, 0.18)',
-    borderRest: 'rgba(16, 185, 129, 0.34)',
-    glow: 'rgba(16, 185, 129, 0.48)',
-    lightHoverText: '#047857',
-    activeText: '#041A12',
+    restBgDark: 'rgba(16, 185, 129, 0.20)',
+    restBgLight: 'rgba(16, 185, 129, 0.14)',
+    borderRest: 'rgba(16, 185, 129, 0.62)',
+    glow: 'rgba(16, 185, 129, 0.58)',
+    lightText: '#047857',
+    darkText: '#34D399',
+    activeText: '#031A11',
   },
   {
     accent: '#34D399',
     gradFrom: '#34D399',
     gradTo: '#10B981',
-    softBg: 'rgba(52, 211, 153, 0.18)',
-    borderRest: 'rgba(52, 211, 153, 0.34)',
-    glow: 'rgba(52, 211, 153, 0.46)',
-    lightHoverText: '#065F46',
-    activeText: '#041A12',
+    restBgDark: 'rgba(52, 211, 153, 0.20)',
+    restBgLight: 'rgba(52, 211, 153, 0.15)',
+    borderRest: 'rgba(52, 211, 153, 0.62)',
+    glow: 'rgba(52, 211, 153, 0.56)',
+    lightText: '#059669',
+    darkText: '#6EE7B7',
+    activeText: '#031A11',
   },
   {
-    accent: '#6EE7B7',
+    accent: '#4ADE80',
     gradFrom: '#6EE7B7',
     gradTo: '#22C55E',
-    softBg: 'rgba(110, 231, 183, 0.20)',
-    borderRest: 'rgba(110, 231, 183, 0.36)',
-    glow: 'rgba(74, 222, 128, 0.45)',
-    lightHoverText: '#15803D',
-    activeText: '#052012',
+    restBgDark: 'rgba(74, 222, 128, 0.20)',
+    restBgLight: 'rgba(74, 222, 128, 0.16)',
+    borderRest: 'rgba(74, 222, 128, 0.62)',
+    glow: 'rgba(74, 222, 128, 0.56)',
+    lightText: '#15803D',
+    darkText: '#86EFAC',
+    activeText: '#052010',
   },
   {
-    accent: '#86EFAC',
-    gradFrom: '#86EFAC',
+    accent: '#A3E635',
+    gradFrom: '#BEF264',
     gradTo: '#65A30D',
-    softBg: 'rgba(134, 239, 172, 0.20)',
-    borderRest: 'rgba(134, 239, 172, 0.36)',
-    glow: 'rgba(132, 204, 22, 0.44)',
-    lightHoverText: '#3F6212',
-    activeText: '#0F1F05',
+    restBgDark: 'rgba(163, 230, 53, 0.20)',
+    restBgLight: 'rgba(163, 230, 53, 0.18)',
+    borderRest: 'rgba(163, 230, 53, 0.62)',
+    glow: 'rgba(163, 230, 53, 0.56)',
+    lightText: '#4D7C0F',
+    darkText: '#BEF264',
+    activeText: '#121F04',
   },
   {
-    accent: '#BEF264',
-    gradFrom: '#D9F99D',
-    gradTo: '#A3B818',
-    softBg: 'rgba(190, 242, 100, 0.20)',
-    borderRest: 'rgba(190, 242, 100, 0.36)',
-    glow: 'rgba(190, 242, 100, 0.44)',
-    lightHoverText: '#6B7208',
-    activeText: '#1A1C04',
+    accent: '#D9E038',
+    gradFrom: '#E9F25A',
+    gradTo: '#A3A814',
+    restBgDark: 'rgba(217, 224, 56, 0.20)',
+    restBgLight: 'rgba(217, 224, 56, 0.19)',
+    borderRest: 'rgba(217, 224, 56, 0.64)',
+    glow: 'rgba(217, 224, 56, 0.56)',
+    lightText: '#737608',
+    darkText: '#E9F25A',
+    activeText: '#1C1D03',
   },
   {
     accent: '#FACC15',
     gradFrom: '#FDE047',
     gradTo: '#CA8A04',
-    softBg: 'rgba(250, 204, 21, 0.20)',
-    borderRest: 'rgba(250, 204, 21, 0.38)',
-    glow: 'rgba(234, 179, 8, 0.48)',
-    lightHoverText: '#854D0E',
+    restBgDark: 'rgba(250, 204, 21, 0.22)',
+    restBgLight: 'rgba(250, 204, 21, 0.20)',
+    borderRest: 'rgba(250, 204, 21, 0.68)',
+    glow: 'rgba(250, 204, 21, 0.60)',
+    lightText: '#A16207',
+    darkText: '#FDE047',
     activeText: '#1F1402',
   },
 ];
 
 export default function CategoryNav({ categories, activeCategory, onSelectCategory }) {
   const items = [{ id: 'unggulan', nama: 'Unggulan' }, ...categories];
+  const [hoveredId, setHoveredId] = useState(null);
   const [touchedId, setTouchedId] = useState(null);
 
   return (
@@ -77,6 +90,7 @@ export default function CategoryNav({ categories, activeCategory, onSelectCatego
         >
           {items.map((item, idx) => {
             const isActive = activeCategory === item.id;
+            const isHovered = hoveredId === item.id;
             const isTouched = touchedId === item.id;
             const tone = PILL_SPECTRUM[idx % PILL_SPECTRUM.length];
 
@@ -84,6 +98,8 @@ export default function CategoryNav({ categories, activeCategory, onSelectCatego
               <button
                 key={item.id}
                 type="button"
+                onMouseEnter={() => setHoveredId(item.id)}
+                onMouseLeave={() => setHoveredId(null)}
                 onTouchStart={() => setTouchedId(item.id)}
                 onTouchEnd={() => setTouchedId(null)}
                 onTouchCancel={() => setTouchedId(null)}
@@ -96,17 +112,19 @@ export default function CategoryNav({ categories, activeCategory, onSelectCatego
                   });
                 }}
                 aria-pressed={isActive}
-                className={`category-pill shrink-0 rounded-full px-4 py-1.5 text-sm font-medium border cursor-pointer whitespace-nowrap select-none focus:outline-none focus-visible:ring-2 ${
+                className={`category-pill shrink-0 rounded-full px-4 py-1.5 text-sm font-semibold border cursor-pointer whitespace-nowrap select-none focus:outline-none focus-visible:ring-2 ${
                   isActive ? 'category-pill-active' : ''
-                } ${isTouched ? 'is-touched' : ''}`}
+                } ${isHovered ? 'is-hovered' : ''} ${isTouched ? 'is-touched' : ''}`}
                 style={{
                   '--pill-accent': tone.accent,
                   '--pill-grad-from': tone.gradFrom,
                   '--pill-grad-to': tone.gradTo,
-                  '--pill-soft-bg': tone.softBg,
+                  '--pill-rest-bg-dark': tone.restBgDark,
+                  '--pill-rest-bg-light': tone.restBgLight,
                   '--pill-border-rest': tone.borderRest,
                   '--pill-glow': tone.glow,
-                  '--pill-light-hover-text': tone.lightHoverText,
+                  '--pill-light-text': tone.lightText,
+                  '--pill-dark-text': tone.darkText,
                   '--pill-active-fg': tone.activeText,
                   '--tw-ring-color': tone.accent,
                 }}

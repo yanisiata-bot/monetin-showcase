@@ -93,72 +93,63 @@
   border-color: var(--border-strong);
 }
 
-/* Interactive category capsule pills: emerald-to-gold spectrum + desktop hover + touch */
+/* Interactive category capsule pills: vivid emerald-to-gold spectrum at rest, hover, touch & active */
 .category-pill {
-  background-color: var(--bg-glass);
+  background: var(--pill-rest-bg-light, var(--bg-glass));
+  border-width: 1.5px;
   border-color: var(--pill-border-rest, var(--border-subtle));
-  color: var(--text-secondary);
-  backdrop-filter: blur(8px);
-  -webkit-backdrop-filter: blur(8px);
+  color: var(--pill-light-text, var(--text-secondary));
+  backdrop-filter: blur(10px);
+  -webkit-backdrop-filter: blur(10px);
   -webkit-tap-highlight-color: transparent;
   transition: transform 220ms cubic-bezier(0.22, 1, 0.36, 1),
     background 220ms ease,
-    background-color 220ms ease,
     border-color 220ms ease,
     color 220ms ease,
     box-shadow 220ms ease;
 }
 
-.category-pill:hover {
-  transform: translateY(-3px) scale(1.04);
-  background-color: var(--pill-soft-bg, var(--accent-soft));
-  border-color: var(--pill-accent, var(--accent));
-  color: var(--pill-light-hover-text, var(--accent-text));
-  box-shadow: 0 10px 24px -8px var(--pill-glow, rgba(16, 185, 129, 0.45));
+[data-theme="monetin"] .category-pill {
+  background: var(--pill-rest-bg-dark, var(--bg-glass));
+  color: var(--pill-dark-text, var(--text-secondary));
 }
 
-[data-theme="monetin"] .category-pill:hover {
-  color: var(--pill-accent, var(--accent-text));
+.category-pill:hover,
+.category-pill.is-hovered,
+[data-theme="monetin"] .category-pill:hover,
+[data-theme="monetin"] .category-pill.is-hovered {
+  transform: translateY(-3px) scale(1.06);
+  background: linear-gradient(135deg, var(--pill-grad-from, #10B981), var(--pill-grad-to, #059669));
+  border-color: var(--pill-accent, var(--accent));
+  color: var(--pill-active-fg, #041A12);
+  box-shadow: 0 10px 26px -6px var(--pill-glow, rgba(16, 185, 129, 0.58));
 }
 
 .category-pill:active,
-.category-pill.is-touched {
-  transform: scale(0.95);
-  background-color: var(--pill-soft-bg, var(--accent-soft));
-  border-color: var(--pill-accent, var(--accent));
-  color: var(--pill-light-hover-text, var(--accent-text));
-  box-shadow: 0 0 0 3px var(--pill-soft-bg, rgba(16, 185, 129, 0.24));
-}
-
+.category-pill.is-touched,
 [data-theme="monetin"] .category-pill:active,
 [data-theme="monetin"] .category-pill.is-touched {
-  color: var(--pill-accent, var(--accent-text));
-}
-
-.category-pill-active {
+  transform: scale(0.95);
   background: linear-gradient(135deg, var(--pill-grad-from, #10B981), var(--pill-grad-to, #059669));
   border-color: var(--pill-accent, var(--accent));
   color: var(--pill-active-fg, #041A12);
-  font-weight: 600;
-  box-shadow: 0 10px 24px -8px var(--pill-glow, rgba(16, 185, 129, 0.48));
+  box-shadow: 0 0 0 4px var(--pill-rest-bg-dark, rgba(16, 185, 129, 0.28));
+}
+
+.category-pill-active,
+[data-theme="monetin"] .category-pill-active {
+  background: linear-gradient(135deg, var(--pill-grad-from, #10B981), var(--pill-grad-to, #059669));
+  border-color: var(--pill-accent, var(--accent));
+  color: var(--pill-active-fg, #041A12);
+  box-shadow: 0 10px 26px -6px var(--pill-glow, rgba(16, 185, 129, 0.58));
 }
 
 .category-pill-active:hover,
-[data-theme="monetin"] .category-pill-active:hover {
-  transform: translateY(-2.5px) scale(1.03);
-  background: linear-gradient(135deg, var(--pill-grad-from, #10B981), var(--pill-grad-to, #059669));
-  border-color: var(--pill-accent, var(--accent));
-  color: var(--pill-active-fg, #041A12);
-  box-shadow: 0 12px 28px -8px var(--pill-glow, rgba(16, 185, 129, 0.6));
-}
-
-.category-pill-active:active,
-.category-pill-active.is-touched,
-[data-theme="monetin"] .category-pill-active:active,
-[data-theme="monetin"] .category-pill-active.is-touched {
-  transform: scale(0.96);
-  background: linear-gradient(135deg, var(--pill-grad-from, #10B981), var(--pill-grad-to, #059669));
-  color: var(--pill-active-fg, #041A12);
+.category-pill-active.is-hovered,
+[data-theme="monetin"] .category-pill-active:hover,
+[data-theme="monetin"] .category-pill-active.is-hovered {
+  transform: translateY(-3px) scale(1.05);
+  box-shadow: 0 14px 30px -6px var(--pill-glow, rgba(16, 185, 129, 0.72));
 }
 
 .no-scrollbar {
