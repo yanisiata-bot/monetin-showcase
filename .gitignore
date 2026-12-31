@@ -1,0 +1,18 @@
+# Dependencies
+node_modules/
+
+# Production build output (dibuild otomatis oleh Cloudflare Pages / Vercel)
+dist/
+
+# Logs & local env
+*.log
+npm-debug.log*
+.env
+.env.local
+.env.*.local
+
+# OS & editor files
+.DS_Store
+Thumbs.db
+.vscode/
+.idea/

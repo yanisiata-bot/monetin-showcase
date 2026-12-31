@@ -1,0 +1,41 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 1440 900" fill="none" preserveAspectRatio="xMidYMid slice">
+  <defs>
+    <radialGradient id="glowCenter" cx="50%" cy="28%" r="55%">
+      <stop offset="0%" stop-color="#10B981" stop-opacity="0.22"/>
+      <stop offset="48%" stop-color="#059669" stop-opacity="0.08"/>
+      <stop offset="100%" stop-color="#10B981" stop-opacity="0"/>
+    </radialGradient>
+    <radialGradient id="glowSide" cx="84%" cy="18%" r="36%">
+      <stop offset="0%" stop-color="#34D399" stop-opacity="0.14"/>
+      <stop offset="100%" stop-color="#34D399" stop-opacity="0"/>
+    </radialGradient>
+    <radialGradient id="maskFade" cx="50%" cy="32%" r="60%">
+      <stop offset="0%" stop-color="white" stop-opacity="1"/>
+      <stop offset="65%" stop-color="white" stop-opacity="0.45"/>
+      <stop offset="100%" stop-color="white" stop-opacity="0"/>
+    </radialGradient>
+    <mask id="fadeOut">
+      <rect width="1440" height="900" fill="url(#maskFade)"/>
+    </mask>
+  </defs>
+
+  <!-- Soft emerald studio aura -->
+  <rect width="1440" height="900" fill="url(#glowCenter)"/>
+  <rect width="1440" height="900" fill="url(#glowSide)"/>
+
+  <!-- Subtle architectural grid + editorial contour rings -->
+  <g mask="url(#fadeOut)" stroke="#10B981" stroke-opacity="0.16" stroke-width="1">
+    <!-- Fine perspective grid lines -->
+    <path d="M0 150 H1440 M0 300 H1440 M0 450 H1440 M0 600 H1440" stroke-dasharray="3 9"/>
+    <path d="M240 0 V900 M480 0 V900 M720 0 V900 M960 0 V900 M1200 0 V900" stroke-dasharray="3 9"/>
+
+    <!-- Organic flowing topographic curves -->
+    <path d="M-80 260 C 220 120, 480 390, 780 240 C 1060 100, 1240 280, 1520 170" stroke-opacity="0.22"/>
+    <path d="M-80 320 C 250 180, 510 440, 810 295 C 1090 155, 1270 330, 1520 230" stroke-opacity="0.16"/>
+    <path d="M-80 390 C 280 250, 540 500, 840 355 C 1120 215, 1300 390, 1520 295" stroke-opacity="0.11"/>
+
+    <!-- Editorial gallery halo arcs -->
+    <ellipse cx="720" cy="240" rx="460" ry="190" stroke-opacity="0.15"/>
+    <ellipse cx="720" cy="240" rx="640" ry="270" stroke-opacity="0.09"/>
+  </g>
+</svg>

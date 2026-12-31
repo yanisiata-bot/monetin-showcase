@@ -1,0 +1,479 @@
+{
+  "kategori": [
+    { "id": "produk-digital", "nama": "Produk Digital" },
+    { "id": "jasa", "nama": "Jasa" },
+    { "id": "template", "nama": "Template" },
+    { "id": "kelas-konten", "nama": "Kelas & Konten" },
+    { "id": "ai-tools", "nama": "AI Tools" }
+  ],
+  "kreator": [
+    {
+      "id": "nadia-kusuma",
+      "nama": "Nadia Kusuma",
+      "keahlian": "Otomasi AI & Alur Kerja Bisnis",
+      "bio": "Membantu pemilik usaha memangkas pekerjaan berulang lewat sistem otomasi WhatsApp dan CRM yang mudah dipakai tim non-teknis.",
+      "fokusSolusi": ["Otomasi CS", "CRM Ringan", "Follow-Up Leads"],
+      "kontak": { "label": "Hubungi via WhatsApp", "url": "https://monetin.ai" },
+      "inisial": "NK",
+      "warna": "#0F5132"
+    },
+    {
+      "id": "rafi-pratama",
+      "nama": "Rafi Pratama",
+      "keahlian": "Arsitek Sistem Notion & UI Produk",
+      "bio": "Merancang ruang kerja digital dan antarmuka web yang rapi supaya agensi dan freelancer bisa bekerja lebih terukur.",
+      "fokusSolusi": ["Operasional Tim", "Landing Page", "Sistem Kerja"],
+      "kontak": { "label": "Lihat Portofolio", "url": "https://monetin.ai" },
+      "inisial": "RP",
+      "warna": "#1E3A5F"
+    },
+    {
+      "id": "dina-hartono",
+      "nama": "Dina Hartono",
+      "keahlian": "Strategi Konten & Copywriting",
+      "bio": "Menyusun kerangka tulisan dan ide konten organik yang membantu kreator serta brand lokal tampil konsisten tanpa kehabisan ide.",
+      "fokusSolusi": ["Konten Organik", "Copywriting", "Skrip Video"],
+      "kontak": { "label": "Kirim Pesan", "url": "https://monetin.ai" },
+      "inisial": "DH",
+      "warna": "#7C2D12"
+    },
+    {
+      "id": "bagas-wijaya",
+      "nama": "Bagas Wijaya",
+      "keahlian": "Pengembang Web App & AI Tools",
+      "bio": "Membangun aplikasi web siap pakai dan alat bantu berbasis AI untuk mempercepat proposal, riset, dan operasional harian.",
+      "fokusSolusi": ["Web App Cepat", "AI Generator", "MVP Produk"],
+      "kontak": { "label": "Konsultasi Proyek", "url": "https://monetin.ai" },
+      "inisial": "BW",
+      "warna": "#115E59"
+    },
+    {
+      "id": "sinta-melati",
+      "nama": "Sinta Melati",
+      "keahlian": "Desain Visual Brand & Editorial",
+      "bio": "Fokus pada identitas visual yang hangat dan mudah dibaca untuk konten edukasi, presentasi, dan etalase digital.",
+      "fokusSolusi": ["Carousel Edukasi", "Identitas Brand", "Layout Editorial"],
+      "kontak": { "label": "Lihat Karya Sinta", "url": "https://monetin.ai" },
+      "inisial": "SM",
+      "warna": "#581C87"
+    },
+    {
+      "id": "fajar-nugroho",
+      "nama": "Fajar Nugroho",
+      "keahlian": "Keuangan UMKM & Struktur Harga",
+      "bio": "Membantu usaha kecil merapikan pencatatan arus kas, perhitungan HPP, dan strategi penetapan harga yang sehat.",
+      "fokusSolusi": ["Arus Kas", "Perhitungan HPP", "Audit Margin"],
+      "kontak": { "label": "Jadwalkan Sesi", "url": "https://monetin.ai" },
+      "inisial": "FN",
+      "warna": "#3F6212"
+    }
+  ],
+  "karya": [
+    {
+      "id": "balascepat-wa",
+      "judul": "BalasCepat WA Bot",
+      "deskripsi": "Asisten balas pesan WhatsApp otomatis untuk menjawab stok, harga, dan jadwal layanan 24 jam.",
+      "kategori": "ai-tools",
+      "harga": "Mulai dari Rp199.000",
+      "kreatorId": "nadia-kusuma",
+      "unggulan": true,
+      "baruDirilis": false,
+      "badge": "Pilihan Kurator",
+      "aksen": "#0D3B2E",
+      "masalah": "Admin kewalahan membalas pertanyaan berulang di luar jam kerja sehingga calon pembeli keburu pindah ke kompetitor.",
+      "untukSiapa": "Pemilik toko retail, klinik, bengkel, dan usaha jasa dengan minimal 30 chat masuk per hari.",
+      "yangDidapat": [
+        "Alur bot siap impor",
+        "Panduan koneksi ke katalog harga",
+        "Template 25 jawaban natural bahasa Indonesia",
+        "Sesi pendampingan setup 30 menit"
+      ],
+      "ctaLabel": "Coba & Pesan di Kreator",
+      "ctaUrl": "https://monetin.ai",
+      "videoDemo": {
+        "durasi": "01:18",
+        "judul": "Cara BalasCepat Menjawab Chat Katalog dalam 3 Detik",
+        "babak": [
+          "0:00 Masalah chat menumpuk",
+          "0:22 Demo balas otomatis",
+          "0:55 Hasil rekap ke spreadsheet"
+        ]
+      },
+      "pratinjau": {
+        "tipe": "ai_sim",
+        "label": "Simulasi Chat Masuk",
+        "promptContoh": "Halo kak, servis rutin besok jam 10 kosong?",
+        "hasilContoh": "Halo Kak! Slot servis besok pukul 10.00 WIB tersedia. Estimasi pengerjaan 45 menit. Mau saya catatkan atas nama siapa?"
+      }
+    },
+    {
+      "id": "otomasi-followup",
+      "judul": "Setup Otomasi Follow-Up Klien",
+      "deskripsi": "Jasa pemasangan pengingat otomatis untuk prospek yang belum membalas penawaran.",
+      "kategori": "jasa",
+      "harga": "Mulai dari Rp750.000",
+      "kreatorId": "nadia-kusuma",
+      "unggulan": false,
+      "baruDirilis": true,
+      "badge": "Baru",
+      "aksen": "#14532D",
+      "masalah": "Banyak penawaran menggantung karena tim lupa melakukan follow-up di hari ke-3 dan ke-7.",
+      "untukSiapa": "Agensi kreatif, konsultan B2B, dan tim sales kecil yang masih mencatat prospek secara manual.",
+      "yangDidapat": [
+        "Pemetaan alur prospek",
+        "Integrasi form ke spreadsheet & WhatsApp",
+        "3 skrip pesan follow-up sopan",
+        "Garansi penyesuaian 14 hari"
+      ],
+      "ctaLabel": "Konsultasi dengan Nadia",
+      "ctaUrl": "https://monetin.ai",
+      "pratinjau": {
+        "tipe": "workflow",
+        "langkah": [
+          "Prospek isi form penawaran",
+          "Sistem tunggu 3 hari otomatis",
+          "Kirim pesan follow-up personal tanpa terasa robot"
+        ]
+      }
+    },
+    {
+      "id": "agency-os-notion",
+      "judul": "Agency OS Indonesia",
+      "deskripsi": "Ruang kerja Notion terpadu untuk mengelola proyek klien, tenggat, dan tagihan tim kecil.",
+      "kategori": "template",
+      "harga": "Rp149.000",
+      "kreatorId": "rafi-pratama",
+      "unggulan": true,
+      "baruDirilis": false,
+      "badge": "Siap Pakai",
+      "aksen": "#1E3A5F",
+      "masalah": "Brief klien, revisi, dan status pembayaran tercecer di grup chat sehingga sering terjadi salah paham.",
+      "untukSiapa": "Freelancer senior, studio desain, dan agensi digital beranggotakan 1–10 orang.",
+      "yangDidapat": [
+        "Dashboard proyek & portal klien",
+        "Pelacak invoice & termin pembayaran",
+        "Video panduan penggunaan 15 menit",
+        "Pembaruan template gratis"
+      ],
+      "ctaLabel": "Dapatkan Template",
+      "ctaUrl": "https://monetin.ai",
+      "videoDemo": {
+        "durasi": "01:42",
+        "judul": "Tur Singkat Portal Klien & Pelacak Proyek Agency OS",
+        "babak": [
+          "0:00 Ringkasan beranda",
+          "0:40 Portal khusus klien",
+          "1:15 Cek status termin"
+        ]
+      },
+      "pratinjau": {
+        "tipe": "tabs",
+        "tab": [
+          {
+            "judul": "Proyek Aktif",
+            "isi": "3 proyek berjalan • 1 menunggu persetujuan klien • 0 tenggat terlewat"
+          },
+          {
+            "judul": "Portal Klien",
+            "isi": "Tautan baca-saja berisi jadwal, file final, dan catatan revisi terpusat"
+          }
+        ]
+      }
+    },
+    {
+      "id": "kit-ui-landing",
+      "judul": "Kit UI Landing Page Konversi",
+      "deskripsi": "Kumpulan 45 komponen halaman penawaran bergaya editorial yang siap disesuaikan di Figma.",
+      "kategori": "produk-digital",
+      "harga": "Rp175.000",
+      "kreatorId": "rafi-pratama",
+      "unggulan": false,
+      "baruDirilis": true,
+      "badge": "Baru",
+      "aksen": "#312E81",
+      "masalah": "Membuat tata letak halaman penawaran dari nol memakan waktu berhari-hari dan sering terasa berantakan di ponsel.",
+      "untukSiapa": "Desainer web, pembuat produk digital, dan pemilik kursus online.",
+      "yangDidapat": [
+        "45 blok hero, testimoni, harga, dan FAQ",
+        "Versi desktop dan ponsel dengan Auto Layout",
+        "Panduan tipografi & kontras warna",
+        "Lisensi komersial untuk proyek klien"
+      ],
+      "ctaLabel": "Beli Kit UI",
+      "ctaUrl": "https://monetin.ai",
+      "pratinjau": {
+        "tipe": "tabs",
+        "tab": [
+          {
+            "judul": "Blok Hero",
+            "isi": "8 variasi tata letak pembuka dengan fokus keterbacaan tinggi"
+          },
+          {
+            "judul": "Blok Harga",
+            "isi": "6 layout tabel paket yang tetap rapi di layar ponsel 375px"
+          }
+        ]
+      }
+    },
+    {
+      "id": "bank-hook-365",
+      "judul": "Bank 365 Hook & Skrip Konten",
+      "deskripsi": "Kumpulan kalimat pembuka dan struktur skrip video pendek untuk edukasi produk tanpa terkesan jualan keras.",
+      "kategori": "produk-digital",
+      "harga": "Rp89.000",
+      "kreatorId": "dina-hartono",
+      "unggulan": true,
+      "baruDirilis": false,
+      "badge": "Praktis",
+      "aksen": "#7C2D12",
+      "masalah": "Sering menatap layar kosong saat mau merekam konten karena bingung kalimat pembuka 3 detik pertama.",
+      "untukSiapa": "Kreator edukasi, pemilik brand lokal, dan solo founder yang membangun audiens organik.",
+      "yangDidapat": [
+        "365 hook terkelompok per tujuan konten",
+        "20 kerangka skrip 30–60 detik",
+        "Contoh adaptasi untuk 5 industri",
+        "Format Notion & PDF siap cetak"
+      ],
+      "ctaLabel": "Akses Bank Hook",
+      "ctaUrl": "https://monetin.ai",
+      "pratinjau": {
+        "tipe": "ai_sim",
+        "label": "Contoh Transformasi Hook",
+        "promptContoh": "Jualan jasa desain logo untuk UMKM",
+        "hasilContoh": "\"Kenapa kemasan produkmu sering dilewati di rak? Biasanya bukan soal rasa, tapi 2 kesalahan warna ini.\""
+      }
+    },
+    {
+      "id": "kelas-copywriting-organik",
+      "judul": "Kelas Singkat Copywriting Organik",
+      "deskripsi": "Panduan video ringkas menulis penawaran yang jujur, jernih, dan langsung dipahami calon pembeli.",
+      "kategori": "kelas-konten",
+      "harga": "Gratis",
+      "kreatorId": "dina-hartono",
+      "unggulan": false,
+      "baruDirilis": false,
+      "badge": "Gratis",
+      "aksen": "#9A3412",
+      "masalah": "Teks penawaran sering terlalu panjang atau kaku sehingga pembaca berhenti sebelum sampai ke tombol aksi.",
+      "untukSiapa": "Pemula yang baru mulai memasarkan jasa atau produk digital pertama mereka.",
+      "yangDidapat": [
+        "5 video materi durasi 8 menit",
+        "Lembar kerja bedah penawaran",
+        "Checklist sunting sebelum publikasi"
+      ],
+      "ctaLabel": "Mulai Belajar Gratis",
+      "ctaUrl": "https://monetin.ai",
+      "videoDemo": {
+        "durasi": "00:54",
+        "judul": "Cuplikan Modul 2: Mengubah Fitur Jadi Manfaat Nyata",
+        "babak": [
+          "0:00 Kesalahan umum copy",
+          "0:25 Rumus 3 kalimat",
+          "0:42 Contoh sebelum & sesudah"
+        ]
+      },
+      "pratinjau": {
+        "tipe": "workflow",
+        "langkah": [
+          "Tulis masalah nyata pembaca",
+          "Jelaskan solusi dalam 1 kalimat",
+          "Tutup dengan ajakan aksi yang tenang"
+        ]
+      }
+    },
+    {
+      "id": "kilatproposal-ai",
+      "judul": "KilatProposal AI",
+      "deskripsi": "Alat bantu menyusun draf proposal klien lengkap dengan ruang lingkup dan jadwal dalam 2 menit.",
+      "kategori": "ai-tools",
+      "harga": "Gratis",
+      "kreatorId": "bagas-wijaya",
+      "unggulan": true,
+      "baruDirilis": true,
+      "badge": "Favorit Freelancer",
+      "aksen": "#115E59",
+      "masalah": "Menulis proposal dari nol setelah panggilan klien menyita waktu dan sering menunda pengiriman penawaran.",
+      "untukSiapa": "Freelancer, konsultan, dan developer independen yang rutin mengirim proposal proyek.",
+      "yangDidapat": [
+        "Generator draf proposal bahasa Indonesia",
+        "Struktur ruang lingkup & termin otomatis",
+        "Ekspor ke teks rapi & PDF",
+        "Akses penuh tanpa langganan"
+      ],
+      "ctaLabel": "Coba KilatProposal",
+      "ctaUrl": "https://monetin.ai",
+      "videoDemo": {
+        "durasi": "01:05",
+        "judul": "Dari Catatan Meeting Jadi Proposal Rapi dalam 60 Detik",
+        "babak": [
+          "0:00 Tempel catatan klien",
+          "0:28 Pilih gaya bahasa",
+          "0:48 Ekspor proposal final"
+        ]
+      },
+      "pratinjau": {
+        "tipe": "ai_sim",
+        "label": "Simulasi Generator Proposal",
+        "promptContoh": "Redesign web klinik gigi, durasi 2 minggu, fokus booking online",
+        "hasilContoh": "Ringkasan: Pembaruan situs klinik gigi berfokus pada kemudahan reservasi ponsel. Linimasa: Minggu 1 (Riset & Desain), Minggu 2 (Build & Uji Coba)."
+      }
+    },
+    {
+      "id": "jasa-mvp-7hari",
+      "judul": "Pembuatan Web App & MVP 7 Hari",
+      "deskripsi": "Layanan bangun prototipe web fungsional untuk validasi ide produk digital atau alat internal tim.",
+      "kategori": "jasa",
+      "harga": "Mulai dari Rp2.500.000",
+      "kreatorId": "bagas-wijaya",
+      "unggulan": false,
+      "baruDirilis": false,
+      "badge": "Slot Terbatas",
+      "aksen": "#0F766E",
+      "masalah": "Ide produk digital berhenti di catatan karena bingung memilih teknologi dan takut biaya pengembangan membengkak.",
+      "untukSiapa": "Founder tahap awal, kreator edukasi, dan bisnis yang butuh aplikasi internal ringkas.",
+      "yangDidapat": [
+        "Diskusi ruang lingkup hari ke-1",
+        "Web app responsif siap deploy",
+        "Kode sumber bersih & dokumentasi",
+        "Pendampingan serah terima"
+      ],
+      "ctaLabel": "Diskusi Kebutuhan",
+      "ctaUrl": "https://monetin.ai",
+      "pratinjau": {
+        "tipe": "workflow",
+        "langkah": [
+          "Hari 1–2: Kunci alur & desain",
+          "Hari 3–5: Bangun fitur inti",
+          "Hari 6–7: Uji ponsel & deploy live"
+        ]
+      }
+    },
+    {
+      "id": "carousel-editorial-30",
+      "judul": "30 Template Carousel Editorial",
+      "deskripsi": "Paket desain slide Instagram bergaya majalah yang bersih, lega, dan nyaman dibaca di layar ponsel.",
+      "kategori": "template",
+      "harga": "Rp99.000",
+      "kreatorId": "sinta-melati",
+      "unggulan": true,
+      "baruDirilis": false,
+      "badge": "Ringan Diedit",
+      "aksen": "#581C87",
+      "masalah": "Desain konten edukasi sering terlalu ramai warna sehingga pesan utamanya tenggelam dan terlihat kurang profesional.",
+      "untukSiapa": "Kreator pengetahuan, konsultan, dan akun bisnis yang rutin membuat konten edukatif.",
+      "yangDidapat": [
+        "30 tata letak slide siap edit (Canva & Figma)",
+        "3 kombinasi palet warna editorial",
+        "Panduan hierarki teks agar mudah dipindai"
+      ],
+      "ctaLabel": "Lihat & Beli Paket",
+      "ctaUrl": "https://monetin.ai",
+      "pratinjau": {
+        "tipe": "tabs",
+        "tab": [
+          {
+            "judul": "Slide Pembuka",
+            "isi": "10 gaya sampul serif + ruang bernapas lega"
+          },
+          {
+            "judul": "Slide Data",
+            "isi": "8 layout perbandingan dan langkah bernomor tanpa teks menumpuk"
+          }
+        ]
+      }
+    },
+    {
+      "id": "playbook-visual-brand",
+      "judul": "Playbook Visual Brand Mandiri",
+      "deskripsi": "Panduan praktis menyusun palet warna, pasangan font, dan gaya foto agar identitas usaha konsisten.",
+      "kategori": "kelas-konten",
+      "harga": "Rp129.000",
+      "kreatorId": "sinta-melati",
+      "unggulan": false,
+      "baruDirilis": true,
+      "badge": "Baru",
+      "aksen": "#6B21A8",
+      "masalah": "Tampilan media sosial, dokumen penawaran, dan situs web sering terlihat seperti milik tiga bisnis berbeda.",
+      "untukSiapa": "Pemilik usaha kecil dan kreator yang belum memiliki desainer in-house.",
+      "yangDidapat": [
+        "E-book interaktif 48 halaman",
+        "12 resep kombinasi font gratis",
+        "Template Brand Guidelines 1 halaman"
+      ],
+      "ctaLabel": "Dapatkan Playbook",
+      "ctaUrl": "https://monetin.ai",
+      "pratinjau": {
+        "tipe": "workflow",
+        "langkah": [
+          "Tentukan 1 warna dasar + 1 aksen",
+          "Pasangkan 1 font judul + 1 font isi",
+          "Terapkan seragam di web dan dokumen"
+        ]
+      }
+    },
+    {
+      "id": "dasbor-aruskas-umkm",
+      "judul": "Dasbor Arus Kas & HPP UMKM",
+      "deskripsi": "Spreadsheet otomatis untuk memantau uang masuk-keluar, laba bersih, dan harga pokok per produk.",
+      "kategori": "template",
+      "harga": "Rp119.000",
+      "kreatorId": "fajar-nugroho",
+      "unggulan": true,
+      "baruDirilis": false,
+      "badge": "Best Utility",
+      "aksen": "#3F6212",
+      "masalah": "Omzet terlihat ramai setiap bulan, tetapi pemilik usaha tidak tahu produk mana yang sebenarnya rugi margin.",
+      "untukSiapa": "Pemilik kedai, toko retail, bisnis kuliner, dan usaha dagang harian.",
+      "yangDidapat": [
+        "File Google Sheets & Excel siap pakai",
+        "Kalkulator HPP otomatis",
+        "Grafik ringkasan bulanan",
+        "Video panduan isi data 10 menit"
+      ],
+      "ctaLabel": "Beli Dasbor",
+      "ctaUrl": "https://monetin.ai",
+      "pratinjau": {
+        "tipe": "tabs",
+        "tab": [
+          {
+            "judul": "Ringkasan Kas",
+            "isi": "Pantau saldo harian, biaya tetap, dan margin bersih otomatis"
+          },
+          {
+            "judul": "Kalkulator HPP",
+            "isi": "Hitung modal bahan + kemasan untuk rekomendasi harga jual aman"
+          }
+        ]
+      }
+    },
+    {
+      "id": "audit-harga-margin",
+      "judul": "Audit Harga & Struktur Margin",
+      "deskripsi": "Sesi bedah menyeluruh struktur biaya dan paket layanan agar bisnis tetap sehat saat bertumbuh.",
+      "kategori": "jasa",
+      "harga": "Mulai dari Rp500.000",
+      "kreatorId": "fajar-nugroho",
+      "unggulan": false,
+      "baruDirilis": false,
+      "badge": "1-on-1",
+      "aksen": "#365314",
+      "masalah": "Menentukan harga jual hanya berdasarkan tebakan kompetitor membuat margin menipis saat biaya naik.",
+      "untukSiapa": "Pemilik usaha jasa, produk digital, dan UMKM yang ingin menata ulang paket harga.",
+      "yangDidapat": [
+        "Sesi diskusi 60 menit",
+        "Laporan tertulis rekomendasi harga baru",
+        "Simulasi skenario promo aman"
+      ],
+      "ctaLabel": "Booking Sesi Audit",
+      "ctaUrl": "https://monetin.ai",
+      "pratinjau": {
+        "tipe": "workflow",
+        "langkah": [
+          "Kirim daftar biaya & harga saat ini",
+          "Bedah margin per produk/jasa",
+          "Terima tabel harga baru yang siap diterapkan"
+        ]
+      }
+    }
+  ]
+}

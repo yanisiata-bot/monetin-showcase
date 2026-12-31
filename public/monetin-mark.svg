@@ -1,0 +1,32 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 64 56" fill="none">
+  <defs>
+    <linearGradient id="monetinRibbonA" x1="6" y1="50" x2="26" y2="10" gradientUnits="userSpaceOnUse">
+      <stop offset="0%" stop-color="#059669"/>
+      <stop offset="55%" stop-color="#10B981"/>
+      <stop offset="100%" stop-color="#6EE7B7"/>
+    </linearGradient>
+    <linearGradient id="monetinRibbonB" x1="20" y1="12" x2="42" y2="48" gradientUnits="userSpaceOnUse">
+      <stop offset="0%" stop-color="#34D399"/>
+      <stop offset="50%" stop-color="#16A34A"/>
+      <stop offset="100%" stop-color="#047857"/>
+    </linearGradient>
+    <linearGradient id="monetinRibbonC" x1="32" y1="46" x2="54" y2="18" gradientUnits="userSpaceOnUse">
+      <stop offset="0%" stop-color="#059669"/>
+      <stop offset="60%" stop-color="#22C55E"/>
+      <stop offset="100%" stop-color="#86EFAC"/>
+    </linearGradient>
+    <radialGradient id="monetinDot" cx="40%" cy="35%" r="65%">
+      <stop offset="0%" stop-color="#A7F3D0"/>
+      <stop offset="55%" stop-color="#22C55E"/>
+      <stop offset="100%" stop-color="#059669"/>
+    </radialGradient>
+  </defs>
+  <!-- Left upward leg of M -->
+  <path d="M5 50L17.5 15.5C19 11.4 23.2 10 26.8 11.4L29.5 12.5L17.2 50H5Z" fill="url(#monetinRibbonA)"/>
+  <!-- Middle downward fold -->
+  <path d="M18.8 14.2C20.5 10.6 25.4 10.2 27.6 13.5L36.2 29.8L28.5 39.2L18.8 14.2Z" fill="url(#monetinRibbonB)"/>
+  <!-- Right upward-to-downward ribbon leg (M + i) -->
+  <path d="M27.8 38.8L41.8 21.5C44.5 18.2 49.8 19.6 50.4 23.8L42.8 50H31.2L37.5 30.8L27.8 38.8Z" fill="url(#monetinRibbonC)"/>
+  <!-- Floating green dot above right leg -->
+  <circle cx="48.5" cy="11.5" r="6.8" fill="url(#monetinDot)"/>
+</svg>
