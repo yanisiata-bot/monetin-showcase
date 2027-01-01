@@ -182,7 +182,7 @@ export default function App() {
 
   const ribbonSrc = isMonetinMode ? '/hero-atelier.jpg' : '/hero-atelier-light.jpg';
 
-  // Latar pita kaca untuk desktop/tablet dan aura ambient halus untuk HP potret
+  // Latar pita kaca untuk desktop/tablet dan komposisi sudut-diagonal untuk HP potret
   useEffect(() => {
     const updateRibbon = () => {
       const el = globalRibbonRef.current;
@@ -191,10 +191,16 @@ export default function App() {
       const y = window.scrollY || 0;
       const progress = Math.min(1, y / 520);
       if (isMobilePortrait) {
-        const opacity = 1 - progress * 0.22;
+        const opacity = isMonetinMode
+          ? 0.94 - progress * 0.34
+          : 0.92 - progress * 0.36;
+        const shiftY = -Math.min(26, y * 0.022);
+        const blur = progress * 0.7;
         el.style.opacity = opacity.toFixed(3);
-        el.style.transform = 'translate3d(0, 0px, 0) scale(1)';
-        el.style.filter = 'none';
+        el.style.transform = `translate3d(0, ${shiftY.toFixed(1)}px, 0) scale(1)`;
+        el.style.filter = isMonetinMode
+          ? `brightness(1.16) contrast(1.05) saturate(1.14) blur(${blur.toFixed(2)}px)`
+          : `saturate(1.06) contrast(1.02) blur(${blur.toFixed(2)}px)`;
         return;
       }
       const opacity = isMonetinMode
@@ -544,24 +550,53 @@ export default function App() {
             className="hidden md:block w-full h-full object-cover object-center"
           />
 
-          {/* HP Potret: ganti pita bertumpuk dengan aura ambient emerald & emas tipis yang bersih */}
-          <div
-            className="md:hidden absolute inset-0"
-            style={{
-              background: isMonetinMode
-                ? 'radial-gradient(circle 260px at 14% 8%, rgba(16,185,129,0.16) 0%, rgba(16,185,129,0.04) 48%, transparent 74%), radial-gradient(circle 240px at 88% 82%, rgba(212,163,89,0.12) 0%, rgba(212,163,89,0.03) 48%, transparent 74%)'
-                : 'radial-gradient(circle 280px at 14% 8%, rgba(16,185,129,0.11) 0%, rgba(16,185,129,0.03) 48%, transparent 76%), radial-gradient(circle 260px at 88% 82%, rgba(212,163,89,0.12) 0%, rgba(212,163,89,0.03) 48%, transparent 76%)',
-            }}
-          />
+          {/* HP Potret: bingkai pita kaca asli di sudut atas-kiri, atas-kanan, dan aksen diagonal bawah tanpa tabrakan tengah */}
+          <div className="md:hidden absolute inset-0">
+            {/* Pita sudut kiri atas */} 
+            <img
+              src={ribbonSrc}
+              alt=""
+              className="absolute -top-3 -left-[12%] w-[64%] h-[40vh] max-h-[330px] object-cover object-left"
+              style={{
+                opacity: isMonetinMode ? 0.88 : 0.9,
+                maskImage: 'radial-gradient(ellipse 84% 78% at 14% 18%, black 18%, rgba(0,0,0,0.5) 50%, transparent 86%)',
+                WebkitMaskImage: 'radial-gradient(ellipse 84% 78% at 14% 18%, black 18%, rgba(0,0,0,0.5) 50%, transparent 86%)',
+              }}
+            />
+
+            {/* Pita sudut kanan atas (sedikit asimetris agar mengalir natural & tengah tetap lega) */}
+            <img
+              src={ribbonSrc}
+              alt=""
+              className="absolute top-[4%] -right-[12%] w-[64%] h-[40vh] max-h-[330px] object-cover object-right"
+              style={{
+                opacity: isMonetinMode ? 0.86 : 0.88,
+                maskImage: 'radial-gradient(ellipse 84% 78% at 86% 24%, black 18%, rgba(0,0,0,0.5) 50%, transparent 86%)',
+                WebkitMaskImage: 'radial-gradient(ellipse 84% 78% at 86% 24%, black 18%, rgba(0,0,0,0.5) 50%, transparent 86%)',
+              }}
+            />
+
+            {/* Aksen pita kaca tipis di sudut kanan bawah untuk keseimbangan diagonal saat scroll */}
+            <img
+              src={ribbonSrc}
+              alt=""
+              className="absolute -bottom-4 -right-[10%] w-[66%] h-[32vh] max-h-[260px] object-cover object-right"
+              style={{
+                opacity: isMonetinMode ? 0.56 : 0.6,
+                maskImage: 'radial-gradient(ellipse 80% 76% at 86% 86%, black 14%, rgba(0,0,0,0.4) 48%, transparent 84%)',
+                WebkitMaskImage: 'radial-gradient(ellipse 80% 76% at 86% 86%, black 14%, rgba(0,0,0,0.4) 48%, transparent 84%)',
+              }}
+            />
+          </div>
         </div>
 
-        {/* Vignette halus untuk desktop/tablet agar teks & kartu tetap tajam, tepi pita tetap hidup */}
+        {/* Vignette halus di tengah agar judul & kartu tetap tajam di semua ukuran layar */}
         <div
-          className="hidden md:block absolute inset-0 transition-all duration-300"
+          className="absolute inset-0 transition-all duration-300"
           style={{
             background: isMonetinMode
-              ? 'radial-gradient(ellipse 52% 72% at 50% 45%, rgba(10,10,10,0.48) 0%, rgba(10,10,10,0.16) 68%, transparent 100%)'
-              : 'radial-gradient(ellipse 52% 72% at 50% 45%, rgba(250,248,243,0.62) 0%, rgba(250,248,243,0.18) 68%, transparent 100%)',
+              ? 'radial-gradient(ellipse 58% 68% at 50% 45%, rgba(10,10,10,0.52) 0%, rgba(10,10,10,0.16) 68%, transparent 100%)'
+              : 'radial-gradient(ellipse 58% 68% at 50% 45%, rgba(250,248,243,0.62) 0%, rgba(250,248,243,0.18) 68%, transparent 100%)',
           }}
         />
       </div>
