@@ -1,5 +1,6 @@
 import React, { useEffect, useMemo, useRef, useState } from 'react';
 import Navbar from './components/Navbar.jsx';
+import MonetinSidebar from './components/MonetinSidebar.jsx';
 import Hero from './components/Hero.jsx';
 import CategoryNav from './components/CategoryNav.jsx';
 import KaryaCard from './components/KaryaCard.jsx';
@@ -142,6 +143,7 @@ export default function App() {
   const [selectedKreator, setSelectedKreator] = useState(null);
   const [detailInitialTab, setDetailInitialTab] = useState('demo');
   const [isSubmitModalOpen, setIsSubmitModalOpen] = useState(false);
+  const [isMobileSidebarOpen, setIsMobileSidebarOpen] = useState(false);
   const [carouselFocusTrigger, setCarouselFocusTrigger] = useState(0);
   const [submitToast, setSubmitToast] = useState('');
 
@@ -568,14 +570,52 @@ export default function App() {
         className="pointer-events-none fixed inset-0 z-0 bg-grain-layer"
       />
 
+      {/* Sidebar kiri bergaya Monetin.ai (Desktop tetap, Mobile drawer) */}
+      <MonetinSidebar
+        isMonetinMode={isMonetinMode}
+        isMobileOpen={isMobileSidebarOpen}
+        onCloseMobile={() => setIsMobileSidebarOpen(false)}
+        onGoHome={handleGoHome}
+        onNavigateSection={(sectionKey) => {
+          const targetId =
+            sectionKey === 'pajang-karya'
+              ? 'pajang-karyamu'
+              : sectionKey === 'kreator'
+              ? 'section-kreator'
+              : 'section-unggulan';
+
+          const scrollToTarget = () => {
+            const el = document.getElementById(targetId);
+            if (el) {
+              el.scrollIntoView({ behavior: 'smooth', block: 'start' });
+            }
+          };
+
+          if (sectionKey !== 'pajang-karya' && !isDefaultHome) {
+            setActiveCategory('unggulan');
+            lastCategoryRef.current = 'unggulan';
+            setSearchQuery('');
+            setSelectedKarya(null);
+            setSelectedKreator(null);
+            navigateHash('#/');
+            window.setTimeout(scrollToTarget, 80);
+          } else {
+            scrollToTarget();
+          }
+        }}
+        pajangCount={pajangKaryaList.length}
+        maxPajangSlots={MAX_PAJANG_SLOTS}
+      />
+
       {/* Wrapper konten di atas lapisan background */}
-      <div className="relative z-10 flex flex-col flex-1">
+      <div className="relative z-10 flex flex-col flex-1 lg:pl-[228px]">
         {/* 1. Navbar bersih */}
         <Navbar
           isMonetinMode={isMonetinMode}
           onToggleMode={() => setIsMonetinMode((v) => !v)}
           onGoHome={handleGoHome}
           isFiltered={!isDefaultHome}
+          onOpenMobileSidebar={() => setIsMobileSidebarOpen(true)}
         />
 
         {/* 2. Hero */}
@@ -632,7 +672,7 @@ export default function App() {
           ) : isDefaultHome ? (
             <div className="space-y-16 sm:space-y-20">
               {/* Section 1: Karya Unggulan */}
-              <RevealSection as="section" aria-labelledby="section-unggulan">
+              <RevealSection as="section" id="section-unggulan" className="scroll-mt-20" aria-labelledby="section-unggulan">
                 <SectionHeading
                   eyebrow="KURASI PILIHAN"
                   title="Karya Unggulan"
@@ -699,7 +739,7 @@ export default function App() {
               </RevealSection>
 
               {/* Section 4: Kenalan dengan Kreator */}
-              <RevealSection as="section" aria-labelledby="section-kreator">
+              <RevealSection as="section" id="section-kreator" className="scroll-mt-20" aria-labelledby="section-kreator">
                 <SectionHeading
                   eyebrow="DI BALIK KARYA"
                   title="Kenalan dengan Kreator"

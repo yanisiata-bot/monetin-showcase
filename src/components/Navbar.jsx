@@ -1,6 +1,12 @@
 import React, { useEffect, useState } from 'react';
 
-export default function Navbar({ isMonetinMode, onToggleMode, onGoHome, isFiltered }) {
+export default function Navbar({
+  isMonetinMode,
+  onToggleMode,
+  onGoHome,
+  isFiltered,
+  onOpenMobileSidebar,
+}) {
   const [isScrolled, setIsScrolled] = useState(false);
 
   useEffect(() => {
@@ -14,7 +20,7 @@ export default function Navbar({ isMonetinMode, onToggleMode, onGoHome, isFilter
 
   return (
     <header
-      className={`fixed top-0 inset-x-0 z-40 transition-all duration-500 ${
+      className={`fixed top-0 left-0 lg:left-[228px] right-0 z-30 transition-all duration-500 ${
         isScrolled ? 'backdrop-blur-md' : ''
       }`}
       style={{
@@ -31,34 +37,51 @@ export default function Navbar({ isMonetinMode, onToggleMode, onGoHome, isFilter
       }}
     >
       <div className="max-w-6xl mx-auto px-4 sm:px-6 lg:px-8 h-16 flex items-center justify-between gap-3">
-        {/* Logo resmi Monetin */}
-        <button
-          type="button"
-          onClick={onGoHome}
-          className="group inline-flex items-center gap-2.5 text-left focus:outline-none cursor-pointer min-w-0"
-          aria-label="Monetin Showcase — Kembali ke Beranda"
-        >
-          <img
-            src="/monetin-mark.svg"
-            alt="Monetin"
-            className="h-7 w-auto shrink-0 transition-transform duration-300 group-hover:scale-105"
-          />
-          <span className="inline-flex items-baseline gap-2 min-w-0">
-            <span className="font-bold italic tracking-tight text-lg sm:text-xl leading-none">
+        {/* Mobile/Tablet: Tombol menu drawer + Logo Monetin (Desktop pakai logo di Sidebar kiri) */}
+        <div className="flex items-center gap-2.5 min-w-0">
+          <button
+            type="button"
+            onClick={onOpenMobileSidebar}
+            aria-label="Buka menu sidebar Monetin"
+            className="lg:hidden w-9 h-9 rounded-xl flex items-center justify-center border cursor-pointer backdrop-blur-xs"
+            style={{
+              backgroundColor: 'var(--bg-glass)',
+              borderColor: 'var(--border-subtle)',
+              color: 'var(--text-primary)',
+            }}
+          >
+            <svg className="w-5 h-5" fill="none" viewBox="0 0 24 24" stroke="currentColor" strokeWidth="2">
+              <path strokeLinecap="round" strokeLinejoin="round" d="M3.75 6.75h16.5M3.75 12h16.5m-16.5 5.25h16.5" />
+            </svg>
+          </button>
+
+          <button
+            type="button"
+            onClick={onGoHome}
+            className="lg:hidden group inline-flex items-center gap-2 text-left focus:outline-none cursor-pointer min-w-0"
+            aria-label="Monetin Showcase — Kembali ke Beranda"
+          >
+            <img
+              src="/monetin-mark.svg"
+              alt="Monetin"
+              className="h-6 w-auto shrink-0 transition-transform duration-300 group-hover:scale-105"
+            />
+            <span className="font-bold italic tracking-tight text-lg leading-none">
               <span style={{ color: 'var(--text-primary)' }}>MONET</span>
               <span style={{ color: '#10B981' }}>IN</span>
             </span>
-            <span
-              className="hidden xs:inline-block sm:inline-block text-[10px] sm:text-[11px] font-medium uppercase tracking-[0.22em] pl-2 border-l leading-none"
-              style={{
-                color: 'var(--text-muted)',
-                borderColor: 'var(--border-subtle)',
-              }}
-            >
-              SHOWCASE
-            </span>
+          </button>
+
+          {/* Desktop subtle breadcrumb context */}
+          <span
+            className="hidden lg:inline-flex items-center gap-2 text-xs font-medium tracking-wide"
+            style={{ color: 'var(--text-muted)' }}
+          >
+            <span>Monetin.ai</span>
+            <span aria-hidden="true">/</span>
+            <span style={{ color: 'var(--text-secondary)' }}>Showcase</span>
           </span>
-        </button>
+        </div>
 
         {/* Right navigation & theme toggle */}
         <nav className="flex items-center gap-3 sm:gap-5 shrink-0" aria-label="Navigasi utama">
