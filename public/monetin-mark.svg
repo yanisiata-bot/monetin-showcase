@@ -1,32 +1,104 @@
 <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 64 56" fill="none">
   <defs>
-    <linearGradient id="monetinRibbonA" x1="6" y1="50" x2="26" y2="10" gradientUnits="userSpaceOnUse">
-      <stop offset="0%" stop-color="#059669"/>
-      <stop offset="55%" stop-color="#10B981"/>
-      <stop offset="100%" stop-color="#6EE7B7"/>
+    <!-- Soft 3D black drop shadow agar logo terlihat timbul di tema gelap maupun terang -->
+    <filter id="monetin3dShadow" x="-16%" y="-16%" width="136%" height="140%">
+      <feDropShadow dx="0" dy="2.4" stdDeviation="2.1" flood-color="#000000" flood-opacity="0.62" />
+    </filter>
+
+    <!-- Kaki kiri naik: hijau neon hidup ke highlight mint terang di puncak -->
+    <linearGradient id="legLeft" x1="8" y1="50" x2="24" y2="11" gradientUnits="userSpaceOnUse">
+      <stop offset="0%" stop-color="#00D448" />
+      <stop offset="52%" stop-color="#1DF264" />
+      <stop offset="86%" stop-color="#A6FFC2" />
+      <stop offset="100%" stop-color="#E2FFEB" />
     </linearGradient>
-    <linearGradient id="monetinRibbonB" x1="20" y1="12" x2="42" y2="48" gradientUnits="userSpaceOnUse">
-      <stop offset="0%" stop-color="#34D399"/>
-      <stop offset="50%" stop-color="#16A34A"/>
-      <stop offset="100%" stop-color="#047857"/>
+
+    <!-- Lipatan tengah turun: bayangan hitam pekat di puncak lipatan agar terasa 3D -->
+    <linearGradient id="foldMiddle" x1="21" y1="12" x2="34" y2="39" gradientUnits="userSpaceOnUse">
+      <stop offset="0%" stop-color="#020904" />
+      <stop offset="22%" stop-color="#062611" />
+      <stop offset="62%" stop-color="#0DA841" />
+      <stop offset="100%" stop-color="#22EE68" />
     </linearGradient>
-    <linearGradient id="monetinRibbonC" x1="32" y1="46" x2="54" y2="18" gradientUnits="userSpaceOnUse">
-      <stop offset="0%" stop-color="#059669"/>
-      <stop offset="60%" stop-color="#22C55E"/>
-      <stop offset="100%" stop-color="#86EFAC"/>
+
+    <!-- Jembatan tengah-kanan naik: gelap di lembah, menyala mint terang di lekukan atas -->
+    <linearGradient id="bridgeRight" x1="25" y1="39" x2="48" y2="20" gradientUnits="userSpaceOnUse">
+      <stop offset="0%" stop-color="#04190A" />
+      <stop offset="24%" stop-color="#0BD24F" />
+      <stop offset="72%" stop-color="#7CFFAA" />
+      <stop offset="100%" stop-color="#DCFFE7" />
     </linearGradient>
-    <radialGradient id="monetinDot" cx="40%" cy="35%" r="65%">
-      <stop offset="0%" stop-color="#A7F3D0"/>
-      <stop offset="55%" stop-color="#22C55E"/>
-      <stop offset="100%" stop-color="#059669"/>
+
+    <!-- Kaki kanan turun (huruf i): bayangan hitam pekat di bawah lipatan atas ke hijau terang -->
+    <linearGradient id="legRight" x1="45" y1="21" x2="36" y2="50" gradientUnits="userSpaceOnUse">
+      <stop offset="0%" stop-color="#020904" />
+      <stop offset="26%" stop-color="#063115" />
+      <stop offset="68%" stop-color="#14DC59" />
+      <stop offset="100%" stop-color="#A2FFC0" />
+    </linearGradient>
+
+    <!-- Bola hijau 3D di atas kanan -->
+    <radialGradient id="dot3d" cx="34%" cy="28%" r="72%">
+      <stop offset="0%" stop-color="#EBFFF1" />
+      <stop offset="32%" stop-color="#6AFF9B" />
+      <stop offset="72%" stop-color="#0CE054" />
+      <stop offset="100%" stop-color="#044A1B" />
     </radialGradient>
+
+    <!-- Bayangan lipatan dalam tambahan (occlusion) -->
+    <linearGradient id="creaseDark" x1="0%" y1="0%" x2="100%" y2="100%">
+      <stop offset="0%" stop-color="#000000" stop-opacity="0.82" />
+      <stop offset="100%" stop-color="#000000" stop-opacity="0" />
+    </linearGradient>
   </defs>
-  <!-- Left upward leg of M -->
-  <path d="M5 50L17.5 15.5C19 11.4 23.2 10 26.8 11.4L29.5 12.5L17.2 50H5Z" fill="url(#monetinRibbonA)"/>
-  <!-- Middle downward fold -->
-  <path d="M18.8 14.2C20.5 10.6 25.4 10.2 27.6 13.5L36.2 29.8L28.5 39.2L18.8 14.2Z" fill="url(#monetinRibbonB)"/>
-  <!-- Right upward-to-downward ribbon leg (M + i) -->
-  <path d="M27.8 38.8L41.8 21.5C44.5 18.2 49.8 19.6 50.4 23.8L42.8 50H31.2L37.5 30.8L27.8 38.8Z" fill="url(#monetinRibbonC)"/>
-  <!-- Floating green dot above right leg -->
-  <circle cx="48.5" cy="11.5" r="6.8" fill="url(#monetinDot)"/>
+
+  <g filter="url(#monetin3dShadow)">
+    <!-- 1. Lipatan tengah turun (di belakang kaki kiri, memberi efek bayangan hitam 3D) -->
+    <path
+      d="M19.5 13.8C21.2 10.6 25.4 10.8 27.3 14.2L36.2 31.2L29.1 40.6C27.2 42.8 23.6 42.2 22.6 39.4L16.4 22.2L19.5 13.8Z"
+      fill="url(#foldMiddle)"
+    />
+
+    <!-- 2. Kaki kanan turun (tersembunyi sebagian di bawah jembatan kanan) -->
+    <path
+      d="M37.4 28.4L49.4 23.4C50.4 24.4 50.6 26.2 50 28.2L43.2 50H31.8L37.4 28.4Z"
+      fill="url(#legRight)"
+    />
+
+    <!-- 3. Kaki kiri naik (depan) -->
+    <path
+      d="M4.8 50L16.8 16.2C18.3 12 21.8 10.6 25.8 11.4L27.4 11.8C24.4 12.2 22.4 14.2 21.3 17.4L16.4 50H4.8Z"
+      fill="url(#legLeft)"
+    />
+    <!-- Isi utama kaki kiri agar tebal dan halus -->
+    <path
+      d="M5.2 50L17.1 16.2C18.6 12.1 22.4 10.6 26.2 11.7L27.2 12L17.4 50H5.2Z"
+      fill="url(#legLeft)"
+    />
+
+    <!-- 4. Jembatan tengah-kanan naik (melipat ke depan) -->
+    <path
+      d="M25.6 39.8L40.4 21.8C42.9 18.8 47.6 19.3 49.6 22.6L50.1 23.5C47.6 22.6 44.8 23.6 42.9 25.9L31.4 39.9C29.4 42.3 25.8 42.1 25.6 39.8Z"
+      fill="url(#bridgeRight)"
+    />
+    <path
+      d="M24.8 39.6L40.2 21.6C42.8 18.6 47.8 19.2 49.8 22.7L49.9 23.1L38.4 32.8L28.8 41.2C26.9 42.4 24.4 41.4 24.8 39.6Z"
+      fill="url(#bridgeRight)"
+    />
+
+    <!-- Bayangan lipatan dalam di bawah puncak kiri & kanan untuk kedalaman 3D maksimal -->
+    <path
+      d="M21.2 16.4L25.4 13.6L28.8 23.2L22.8 27.6L21.2 16.4Z"
+      fill="url(#creaseDark)"
+      opacity="0.58"
+    />
+    <path
+      d="M38.2 31.4L47.8 24.2L45.4 32.2L36.2 37.8L38.2 31.4Z"
+      fill="url(#creaseDark)"
+      opacity="0.62"
+    />
+
+    <!-- 5. Bola hijau 3D di atas kanan -->
+    <circle cx="48.2" cy="11.2" r="6.7" fill="url(#dot3d)" />
+  </g>
 </svg>
