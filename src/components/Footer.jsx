@@ -1,52 +1,90 @@
 import React from 'react';
+import PajangKaryaCarousel from './PajangKaryaCarousel.jsx';
 
-export default function Footer() {
+export default function Footer({
+  karyaList = [],
+  categoryMap = {},
+  creatorMap = {},
+  onSelectKarya,
+  onOpenSubmitModal,
+  onDeleteUserKarya,
+  carouselFocusTrigger = 0,
+}) {
   return (
     <footer
+      id="pajang-karyamu"
       className="mt-20 border-t transition-colors duration-300"
       style={{ borderColor: 'var(--border-subtle)' }}
     >
       <div className="max-w-6xl mx-auto px-4 sm:px-6 lg:px-8 py-14">
-        {/* Banner ajakan Pajang karyamu di sini */}
+        {/* Panggung Interaktif: Pajang karyamu di sini (3D Coverflow Carousel) */}
         <div
-          className="rounded-3xl p-8 sm:p-10 border backdrop-blur-xl flex flex-col sm:flex-row sm:items-center sm:justify-between gap-6 mb-12"
+          className="rounded-3xl p-6 sm:p-10 border backdrop-blur-xl mb-12 overflow-hidden"
           style={{
             backgroundColor: 'var(--bg-card)',
             borderColor: 'var(--border-subtle)',
             boxShadow: 'var(--shadow-card)',
           }}
         >
-          <div className="max-w-xl">
-            <p
-              className="text-[11px] font-semibold uppercase tracking-[0.18em] mb-2"
-              style={{ color: 'var(--accent-text)' }}
-            >
-              UNTUK MEMBER MONETIN
-            </p>
-            <h2 className="font-editorial text-3xl sm:text-4xl leading-tight mb-2">
-              Pajang karyamu di sini
-            </h2>
-            <p className="text-sm sm:text-[15px] leading-relaxed" style={{ color: 'var(--text-secondary)' }}>
-              Punya produk digital, template, jasa, kelas, atau AI tools siap pakai? Daftarkan
-              karyamu agar ditemukan sesama member dan calon klien di etalase Monetin.
-            </p>
+          {/* Header & Tombol Tambah Karya */}
+          <div className="flex flex-col md:flex-row md:items-end md:justify-between gap-5 mb-6">
+            <div className="max-w-2xl">
+              <p
+                className="text-[11px] font-semibold uppercase tracking-[0.18em] mb-2"
+                style={{ color: 'var(--accent-text)' }}
+              >
+                UNTUK MEMBER MONETIN
+              </p>
+              <h2 className="font-editorial text-3xl sm:text-4xl leading-tight mb-2">
+                Pajang karyamu di sini
+              </h2>
+              <p className="text-sm sm:text-[15px] leading-relaxed" style={{ color: 'var(--text-secondary)' }}>
+                Geser kartu ke kiri atau kanan untuk melihat karya member, atau tambahkan karyamu
+                sendiri—setiap karya baru langsung tampil di barisan paling depan.
+              </p>
+            </div>
+
+            <div className="flex items-center gap-2.5 shrink-0 flex-wrap">
+              <button
+                type="button"
+                onClick={onOpenSubmitModal}
+                className="inline-flex items-center justify-center gap-2 rounded-full px-6 py-3 text-sm font-semibold transition-all duration-200 hover:-translate-y-0.5 cursor-pointer shadow-md"
+                style={{
+                  backgroundColor: 'var(--accent)',
+                  color: '#04150E',
+                }}
+              >
+                <svg className="w-4 h-4" fill="none" viewBox="0 0 24 24" stroke="currentColor" strokeWidth="2.4">
+                  <path strokeLinecap="round" strokeLinejoin="round" d="M12 4.5v15m7.5-7.5h-15" />
+                </svg>
+                <span>Tambah Karyamu</span>
+              </button>
+
+              <a
+                href="https://monetin.ai"
+                target="_blank"
+                rel="noopener noreferrer"
+                className="inline-flex items-center justify-center gap-1.5 rounded-full px-4 py-3 text-xs font-semibold border transition-colors hover:opacity-85"
+                style={{
+                  borderColor: 'var(--border-subtle)',
+                  color: 'var(--text-secondary)',
+                }}
+              >
+                <span>Monetin.ai</span>
+                <span aria-hidden="true">↗</span>
+              </a>
+            </div>
           </div>
 
-          <a
-            href="https://monetin.ai"
-            target="_blank"
-            rel="noopener noreferrer"
-            className="inline-flex items-center justify-center gap-2 shrink-0 rounded-full px-6 py-3 text-sm font-semibold transition-all duration-200 hover:-translate-y-0.5"
-            style={{
-              backgroundColor: 'var(--accent)',
-              color: '#04150E',
-            }}
-          >
-            <span>Ajukan Karyamu</span>
-            <svg className="w-4 h-4" fill="none" viewBox="0 0 24 24" stroke="currentColor" strokeWidth="2">
-              <path strokeLinecap="round" strokeLinejoin="round" d="M13.5 4.5 21 12m0 0-7.5 7.5M21 12H3" />
-            </svg>
-          </a>
+          {/* 3D Coverflow Carousel (karya terbaru di posisi terdepan) */}
+          <PajangKaryaCarousel
+            items={karyaList}
+            categoryMap={categoryMap}
+            creatorMap={creatorMap}
+            onSelectKarya={onSelectKarya}
+            onDeleteUserKarya={onDeleteUserKarya}
+            focusTrigger={carouselFocusTrigger}
+          />
         </div>
 
         {/* Bottom bar: logo resmi Monetin & link kebijakan */}

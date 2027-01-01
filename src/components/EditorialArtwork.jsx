@@ -832,11 +832,19 @@ export default function EditorialArtwork({
         aria-hidden="true"
       />
 
-      {/* Realistic interactive artifact preview */}
-      {renderMiniUI()}
+      {/* Custom uploaded preview image or realistic interactive artifact preview */}
+      {karya?.gambarPratinjau ? (
+        <img
+          src={karya.gambarPratinjau}
+          alt={karya.judul || 'Pratinjau karya'}
+          className="relative z-10 w-full h-full object-cover transition-transform duration-500 group-hover:scale-[1.03]"
+        />
+      ) : (
+        renderMiniUI()
+      )}
 
       {/* Playful subtle badge indicating direct interaction on front cards */}
-      {interactive && (
+      {interactive && !karya?.gambarPratinjau && (
         <span
           aria-hidden="true"
           className="pointer-events-none absolute bottom-2 right-2.5 z-20 rounded-full px-2 py-0.5 text-[7.5px] font-semibold tracking-wide bg-[#081511]/75 text-emerald-300 border border-emerald-400/35 backdrop-blur-xs opacity-0 group-hover:opacity-100 transition-opacity duration-200"

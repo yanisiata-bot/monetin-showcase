@@ -8,6 +8,10 @@ import CreatorCard from './components/CreatorCard.jsx';
 import Footer from './components/Footer.jsx';
 import DetailModal from './components/DetailModal.jsx';
 import CreatorModal from './components/CreatorModal.jsx';
+import SubmitKaryaModal from './components/SubmitKaryaModal.jsx';
+
+const USER_KARYA_STORAGE_KEY = 'monetin-showcase-user-karya-v1';
+const USER_KREATOR_STORAGE_KEY = 'monetin-showcase-user-kreator-v1';
 
 const PROBLEM_CHIPS = ['otomasi chat', 'rapikan keuangan', 'konten rutin'];
 
@@ -135,6 +139,29 @@ export default function App() {
   const [selectedKarya, setSelectedKarya] = useState(null);
   const [selectedKreator, setSelectedKreator] = useState(null);
   const [detailInitialTab, setDetailInitialTab] = useState('demo');
+  const [isSubmitModalOpen, setIsSubmitModalOpen] = useState(false);
+  const [carouselFocusTrigger, setCarouselFocusTrigger] = useState(0);
+  const [submitToast, setSubmitToast] = useState('');
+
+  const [userKarya, setUserKarya] = useState(() => {
+    try {
+      const raw = localStorage.getItem(USER_KARYA_STORAGE_KEY);
+      const parsed = raw ? JSON.parse(raw) : [];
+      return Array.isArray(parsed) ? parsed : [];
+    } catch {
+      return [];
+    }
+  });
+
+  const [userKreator, setUserKreator] = useState(() => {
+    try {
+      const raw = localStorage.getItem(USER_KREATOR_STORAGE_KEY);
+      const parsed = raw ? JSON.parse(raw) : [];
+      return Array.isArray(parsed) ? parsed : [];
+    } catch {
+      return [];
+    }
+  });
 
   // Meja Bandingkan Cepat (maks 3 karya)
   const [compareIds, setCompareIds] = useState([]);
@@ -234,6 +261,47 @@ export default function App() {
     };
   }, []);
 
+  // Karya yang baru ditambahkan member selalu diindeks paling depan (index 0)
+  const allKarya = useMemo(() => [...userKarya, ...data.karya], [userKarya, data.karya]);
+  const allKreator = useMemo(() => [...userKreator, ...data.kreator], [userKreator, data.kreator]);
+
+  const handleAddUserKarya = (newKarya, newKreator) => {
+    setUserKarya((prev) => {
+      const next = [newKarya, ...prev];
+      try {
+        localStorage.setItem(USER_KARYA_STORAGE_KEY, JSON.stringify(next));
+      } catch {
+        // ignore storage quota errors
+      }
+      return next;
+    });
+    setUserKreator((prev) => {
+      const next = [newKreator, ...prev];
+      try {
+        localStorage.setItem(USER_KREATOR_STORAGE_KEY, JSON.stringify(next));
+      } catch {
+        // ignore storage quota errors
+      }
+      return next;
+    });
+    setCarouselFocusTrigger((v) => v + 1);
+    setSubmitToast(`“${newKarya.judul}” berhasil dipajang di posisi terdepan!`);
+    window.setTimeout(() => setSubmitToast(''), 4200);
+  };
+
+  const handleDeleteUserKarya = (karyaId) => {
+    setUserKarya((prev) => {
+      const next = prev.filter((item) => item.id !== karyaId);
+      try {
+        localStorage.setItem(USER_KARYA_STORAGE_KEY, JSON.stringify(next));
+      } catch {
+        // ignore storage errors
+      }
+      return next;
+    });
+    setCompareIds((prev) => prev.filter((id) => id !== karyaId));
+  };
+
   const categoryMap = useMemo(() => {
     const map = {};
     data.kategori.forEach((k) => {
@@ -244,40 +312,40 @@ export default function App() {
 
   const creatorMap = useMemo(() => {
     const map = {};
-    data.kreator.forEach((c) => {
+    allKreator.forEach((c) => {
       map[c.id] = c;
     });
     return map;
-  }, [data.kreator]);
+  }, [allKreator]);
 
   const creatorWorkCount = useMemo(() => {
     const counts = {};
-    data.karya.forEach((item) => {
+    allKarya.forEach((item) => {
       counts[item.kreatorId] = (counts[item.kreatorId] || 0) + 1;
     });
     return counts;
-  }, [data.karya]);
+  }, [allKarya]);
 
   const isDefaultHome = activeCategory === 'unggulan' && !searchQuery.trim();
   const isProblemChipActive = PROBLEM_CHIPS.includes(searchQuery.trim().toLowerCase());
 
   const karyaUnggulan = useMemo(
-    () => data.karya.filter((item) => item.unggulan),
-    [data.karya]
+    () => allKarya.filter((item) => item.unggulan),
+    [allKarya]
   );
 
   const karyaBaru = useMemo(
-    () => data.karya.filter((item) => item.baruDirilis),
-    [data.karya]
+    () => allKarya.filter((item) => item.baruDirilis),
+    [allKarya]
   );
 
   const karyaVideoDemo = useMemo(
-    () => data.karya.filter((item) => Boolean(item.videoDemo)),
-    [data.karya]
+    () => allKarya.filter((item) => Boolean(item.videoDemo)),
+    [allKarya]
   );
 
   const filteredKarya = useMemo(() => {
-    return data.karya.filter((item) => {
+    return allKarya.filter((item) => {
       const matchesCat =
         activeCategory === 'unggulan' ? true : item.kategori === activeCategory;
       if (!matchesCat) return false;
@@ -288,14 +356,14 @@ export default function App() {
         searchQuery
       );
     });
-  }, [data.karya, activeCategory, searchQuery, creatorMap, categoryMap]);
+  }, [allKarya, activeCategory, searchQuery, creatorMap, categoryMap]);
 
   const comparedKarya = useMemo(
     () =>
       compareIds
-        .map((id) => data.karya.find((item) => item.id === id))
+        .map((id) => allKarya.find((item) => item.id === id))
         .filter(Boolean),
-    [compareIds, data.karya]
+    [compareIds, allKarya]
   );
 
   const handleToggleCompare = (id) => {
@@ -339,7 +407,7 @@ export default function App() {
       }
 
       if (route === 'karya' && id) {
-        const found = data.karya.find((item) => item.id === id);
+        const found = allKarya.find((item) => item.id === id);
         if (found) {
           setSelectedKreator(null);
           setSelectedKarya(found);
@@ -348,7 +416,7 @@ export default function App() {
       }
 
       if (route === 'kreator' && id) {
-        const found = data.kreator.find((c) => c.id === id);
+        const found = allKreator.find((c) => c.id === id);
         if (found) {
           setSelectedKarya(null);
           setSelectedKreator(found);
@@ -366,7 +434,7 @@ export default function App() {
     syncFromHash();
     window.addEventListener('hashchange', syncFromHash);
     return () => window.removeEventListener('hashchange', syncFromHash);
-  }, [loading, data.kategori, data.karya, data.kreator]);
+  }, [loading, data.kategori, allKarya, allKreator]);
 
   const handleSelectCategory = (catId) => {
     setActiveCategory(catId);
@@ -731,9 +799,17 @@ export default function App() {
           )}
         </main>
 
-        {/* Footer dengan scroll reveal */}
+        {/* Footer dengan panggung Coverflow Pajang Karyamu */}
         <RevealSection>
-          <Footer />
+          <Footer
+            karyaList={allKarya}
+            categoryMap={categoryMap}
+            creatorMap={creatorMap}
+            onSelectKarya={handleOpenKarya}
+            onOpenSubmitModal={() => setIsSubmitModalOpen(true)}
+            onDeleteUserKarya={handleDeleteUserKarya}
+            carouselFocusTrigger={carouselFocusTrigger}
+          />
         </RevealSection>
       </div>
 
@@ -981,7 +1057,7 @@ export default function App() {
         kreator={selectedKarya ? creatorMap[selectedKarya.kreatorId] : null}
         otherWorks={
           selectedKarya
-            ? data.karya.filter(
+            ? allKarya.filter(
                 (item) => item.kreatorId === selectedKarya.kreatorId && item.id !== selectedKarya.id
               )
             : []
@@ -999,7 +1075,7 @@ export default function App() {
         kreator={selectedKreator}
         karyaList={
           selectedKreator
-            ? data.karya.filter((item) => item.kreatorId === selectedKreator.id)
+            ? allKarya.filter((item) => item.kreatorId === selectedKreator.id)
             : []
         }
         categoryMap={categoryMap}
@@ -1007,6 +1083,30 @@ export default function App() {
         onGoHome={handleGoHome}
         onSelectKarya={(item) => handleOpenKarya(item, 'demo')}
       />
+
+      {/* Modal Tambah Karya Member */}
+      <SubmitKaryaModal
+        isOpen={isSubmitModalOpen}
+        onClose={() => setIsSubmitModalOpen(false)}
+        categories={data.kategori}
+        onSubmitKarya={handleAddUserKarya}
+      />
+
+      {/* Notifikasi singkat saat karya baru langsung tampil di posisi terdepan */}
+      {submitToast && (
+        <div
+          role="status"
+          aria-live="polite"
+          className="fixed bottom-5 right-5 z-50 rounded-full px-5 py-3 text-xs sm:text-sm font-semibold shadow-xl border animate-fade-in"
+          style={{
+            background: 'linear-gradient(135deg, #10B981, #34D399)',
+            color: '#04150E',
+            borderColor: 'rgba(255,255,255,0.45)',
+          }}
+        >
+          ✦ {submitToast}
+        </div>
+      )}
     </div>
   );
 }
