@@ -1,35 +1,32 @@
-MONETIN MEMBER SHOWCASE WEB APP
-===============================
+MONETIN MEMBER SHOWCASE — LINK DEMO & RINGKASAN KARYA
+=====================================================
 
-1. LINK LIVE DEMO
-https://monetin-showcase.yanisiata.workers.dev/
+1. Link Demo Live (Cloudflare Workers):
+   https://monetin-showcase.yanisiata.workers.dev/
 
-2. REPOSITORI GITHUB (SOURCE CODE)
-https://github.com/yanisiata-bot/monetin-showcase
+2. Link Repositori GitHub (Kode Sumber & Data JSON):
+   https://github.com/yanisiata-bot/monetin-showcase
 
-3. RINGKASAN SINGKAT
-- Dibangun dengan Vite + React + Tailwind CSS (ringan, cepat, responsif desktop & mobile).
-- 100% bahasa Indonesia dengan dual tema: Warm Alabaster (terang) & Mode Monetin (gelap).
-- Struktur halaman sesuai brief: Hero (KARYA MEMBER, pencarian + spotlight solusi bergantian), navigasi kategori kapsul horizontal, Karya Unggulan, Baru Dirilis, Video Demo, Kenalan dengan Kreator, hingga Footer "Pajang karyamu di sini".
-- Dilengkapi Detail Karya & pratinjau, Profil Kreator (6 logo personal unik), serta Meja Bandingkan cepat — tanpa rating bintang, jumlah pembeli, atau angka penjualan.
+3. Lokasi Data Terpisah (1 File JSON):
+   public/data/showcase.json
+   - 12 karya kurasi (Karya Unggulan, Baru Dirilis, Video Demo)
+   - 6 profil kreator (dengan avatar 3D faceless di public/avatars/)
+   - 5 kategori (Produk Digital, Jasa, Template, Kelas & Konten, AI Tools)
+   - 4 karya awal kiriman member (kirimanMember) untuk 8 slot Pajang Karyamu
 
-4. CARA MENAMBAH KARYA ATAU KREATOR BARU (TANPA UBAH KODE UI)
-Seluruh data katalog disimpan terpisah dalam 1 file JSON:
-  public/data/showcase.json
+4. Ringkasan Kepatuhan Brief Monetin:
+   - Urutan 5 bagian halaman utama sesuai brief:
+     1) Karya Unggulan
+     2) Baru Dirilis
+     3) Video Demo
+     4) Kenalan dengan Kreator
+     5) Footer ("Pajang karyamu di sini" + tautan kebijakan)
+   - Kartu seragam rasio 16:10, menampilkan judul, deskripsi 1 baris, kategori, harga, nama kreator, dan badge opsional.
+   - Bebas angka pembeli, rating bintang, maupun jumlah penjualan di seluruh halaman.
+   - 100% bahasa Indonesia sehari-hari yang natural, responsif desktop & HP, ringan (Vite + React + Tailwind).
 
-Saat ini berisi 12 karya, 6 kreator, dan 5 kategori.
-Untuk menambah karya baru:
-  1. Buka file public/data/showcase.json
-  2. Tambahkan objek karya baru di dalam array "karya" (ikuti struktur item yang sudah ada: id, judul, deskripsi, kategori, kreatorId, harga, unggulan, baruDirilis, badge, masalah, untukSiapa, yangDidapat, tautanKreator, dll.)
-  3. Simpan file — tampilan web akan otomatis menampilkan karya baru tanpa perlu mengubah kode UI.
-
-5. CARA MENJALANKAN SECARA LOKAL
-Pastikan Node.js (v18+) sudah terpasang, lalu jalankan perintah berikut di folder proyek:
-
-  npm install
-  npm run dev
-
-Untuk build produksi:
-
-  npm run build
-  npm run preview
+5. Sorotan Fitur Tambahan:
+   - Sidebar kiri menyatu ala Monetin.ai (meredup halus saat scroll, otomatis jadi drawer di HP) + tombol Mode Terang & Mode Monetin.
+   - Pratinjau kartu interaktif ("Coba di kartu") mengangkat studi kasus nyata (Web Katalog Toko Pencils Line, UGC Otomotif YaniTech, AI CS Bengkel, Kalkulator Coating) serta Meja Bandingkan (maks 3 karya).
+   - Avatar 3D faceless pose rileks untuk kreator, dan bisa memakai logo brand atau avatar milik kreator sendiri bila tersedia.
+   - Bagian Pajang Karyamu terpisah dari etalase kurasi dalam format 3D Coverflow (4/8 slot); member bisa mengunggah karya baru beserta logo/avatar kreator dan langsung tampil di Slot #1 sebelum kurasi.

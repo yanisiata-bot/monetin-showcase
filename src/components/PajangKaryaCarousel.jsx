@@ -62,6 +62,7 @@ export default function PajangKaryaCarousel({
           nama: item.namaKreator,
           keahlian: item.peranKreator || 'Member Monetin',
           warna: item.warnaKreator || item.aksen || '#0D2B22',
+          avatar: item.avatarKreator || '',
         }
       : null);
 

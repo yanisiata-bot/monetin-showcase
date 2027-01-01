@@ -42,6 +42,38 @@ function resizeImageToDataUrl(file) {
   });
 }
 
+function resizeAvatarToDataUrl(file) {
+  return new Promise((resolve, reject) => {
+    const reader = new FileReader();
+    reader.onerror = () => reject(new Error('Gagal membaca file logo/avatar.'));
+    reader.onload = () => {
+      const img = new Image();
+      img.onerror = () => reject(new Error('Format gambar logo/avatar tidak didukung.'));
+      img.onload = () => {
+        const size = 160;
+        const canvas = document.createElement('canvas');
+        canvas.width = size;
+        canvas.height = size;
+        const ctx = canvas.getContext('2d');
+        if (!ctx) {
+          resolve(reader.result);
+          return;
+        }
+        const scale = Math.max(size / img.width, size / img.height);
+        const drawW = img.width * scale;
+        const drawH = img.height * scale;
+        const dx = (size - drawW) / 2;
+        const dy = (size - drawH) / 2;
+        ctx.clearRect(0, 0, size, size);
+        ctx.drawImage(img, dx, dy, drawW, drawH);
+        resolve(canvas.toDataURL('image/png'));
+      };
+      img.src = reader.result;
+    };
+    reader.readAsDataURL(file);
+  });
+}
+
 export default function SubmitKaryaModal({
   isOpen,
   onClose,
@@ -60,7 +92,9 @@ export default function SubmitKaryaModal({
   const [tautanDemo, setTautanDemo] = useState('');
   const [masalah, setMasalah] = useState('');
   const [gambarPratinjau, setGambarPratinjau] = useState('');
+  const [avatarKreator, setAvatarKreator] = useState('');
   const [uploadError, setUploadError] = useState('');
+  const [avatarError, setAvatarError] = useState('');
   const [formError, setFormError] = useState('');
 
   useEffect(() => {
@@ -92,6 +126,22 @@ export default function SubmitKaryaModal({
       setGambarPratinjau(resized);
     } catch (err) {
       setUploadError(err.message || 'Gagal memproses gambar.');
+    }
+  };
+
+  const handleAvatarChange = async (e) => {
+    const file = e.target.files?.[0];
+    if (!file) return;
+    if (!file.type.startsWith('image/')) {
+      setAvatarError('Pilih file gambar (PNG, JPG, atau WebP).');
+      return;
+    }
+    try {
+      setAvatarError('');
+      const resized = await resizeAvatarToDataUrl(file);
+      setAvatarKreator(resized);
+    } catch (err) {
+      setAvatarError(err.message || 'Gagal memproses logo/avatar.');
     }
   };
 
@@ -133,7 +183,8 @@ export default function SubmitKaryaModal({
       keahlian: keahlian.trim() || 'Kreator Member Monetin',
       kota: 'Indonesia',
       warna: ACCENT_BY_CATEGORY[kategori] || '#0D2B22',
-      bio: `${cleanKreator} membagikan karya siap pakai untuk membantu sesama member dan pemilik bisnis bertumbuh.`,
+      avatar: avatarKreator || '',
+      bio: `${cleanKreator} membagikan karya buatannya agar bisa langsung dipakai sesama member Monetin.`,
       fokusSolusi: [cleanJudul],
     };
 
@@ -147,6 +198,7 @@ export default function SubmitKaryaModal({
       namaKreator: cleanKreator,
       peranKreator: keahlian.trim() || 'Kreator Member Monetin',
       warnaKreator: ACCENT_BY_CATEGORY[kategori] || '#0D2B22',
+      avatarKreator: avatarKreator || '',
       badge: 'Menunggu Kurasi',
       unggulan: false,
       baruDirilis: false,
@@ -176,8 +228,10 @@ export default function SubmitKaryaModal({
     setTautanDemo('');
     setMasalah('');
     setGambarPratinjau('');
+    setAvatarKreator('');
     setFormError('');
     setUploadError('');
+    setAvatarError('');
     onClose();
   };
 
@@ -385,6 +439,75 @@ export default function SubmitKaryaModal({
                   '--tw-ring-color': 'var(--accent)',
                 }}
               />
+            </div>
+          </div>
+
+          {/* Input Logo Brand atau Avatar 3D Kreator (Opsional) */}
+          <div
+            className="rounded-2xl p-3.5 border flex flex-col sm:flex-row sm:items-center gap-3.5"
+            style={{
+              backgroundColor: 'var(--bg-surface-subtle)',
+              borderColor: 'var(--border-subtle)',
+            }}
+          >
+            <div
+              className="w-12 h-12 rounded-full shrink-0 overflow-hidden border flex items-center justify-center"
+              style={{
+                borderColor: avatarKreator ? 'var(--accent)' : 'var(--border-strong)',
+                backgroundColor: 'var(--bg-surface)',
+              }}
+            >
+              {avatarKreator ? (
+                <img
+                  src={avatarKreator}
+                  alt="Pratinjau logo atau avatar kreator"
+                  className="w-full h-full object-cover"
+                />
+              ) : (
+                <svg
+                  className="w-6 h-6 opacity-55"
+                  fill="none"
+                  viewBox="0 0 24 24"
+                  stroke="currentColor"
+                  strokeWidth="1.7"
+                >
+                  <path
+                    strokeLinecap="round"
+                    strokeLinejoin="round"
+                    d="M15.75 6a3.75 3.75 0 1 1-7.5 0 3.75 3.75 0 0 1 7.5 0ZM4.5 20.118a7.5 7.5 0 0 1 15 0A17.933 17.933 0 0 1 12 21.75c-2.676 0-5.216-.584-7.5-1.632Z"
+                  />
+                </svg>
+              )}
+            </div>
+
+            <div className="flex-1 min-w-0">
+              <div className="flex items-center justify-between gap-2 mb-1">
+                <label className="block text-xs font-semibold" htmlFor="karya-avatar">
+                  Logo atau Avatar Kreator (Opsional)
+                </label>
+                {avatarKreator && (
+                  <button
+                    type="button"
+                    onClick={() => setAvatarKreator('')}
+                    className="text-[11px] font-medium text-rose-500 hover:underline cursor-pointer"
+                  >
+                    Hapus
+                  </button>
+                )}
+              </div>
+              <input
+                id="karya-avatar"
+                type="file"
+                accept="image/*"
+                onChange={handleAvatarChange}
+                className="w-full text-xs file:mr-2.5 file:rounded-full file:border-0 file:px-2.5 file:py-1 file:text-[11px] file:font-semibold file:bg-emerald-500/20 file:text-emerald-500 cursor-pointer"
+                style={{ color: 'var(--text-secondary)' }}
+              />
+              <p className="text-[11px] mt-1" style={{ color: 'var(--text-muted)' }}>
+                Bisa pakai logo brand atau avatar 3D kreator jika sudah punya. Kalau kosong, otomatis
+                pakai avatar bawaan.
+              </p>
+              {avatarError && <p className="text-[11px] text-rose-500 mt-1">{avatarError}</p>}
             </div>
           </div>
 
