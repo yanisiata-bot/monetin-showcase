@@ -30,3 +30,4 @@ MONETIN MEMBER SHOWCASE — LINK DEMO & RINGKASAN KARYA
    - Pratinjau kartu interaktif ("Coba di kartu") mengangkat studi kasus nyata (Web Katalog Toko Pencils Line, UGC Otomotif YaniTech, AI CS Bengkel, Kalkulator Coating) serta Meja Bandingkan (maks 3 karya).
    - Avatar 3D faceless pose rileks untuk kreator, dan bisa memakai logo brand atau avatar milik kreator sendiri bila tersedia.
    - Bagian Pajang Karyamu terpisah dari etalase kurasi dalam format 3D Coverflow (4/8 slot); member bisa mengunggah karya baru beserta logo/avatar kreator dan langsung tampil di Slot #1 sebelum kurasi.
+   - Responsif rapi di desktop, tablet, HP landscape, maupun HP potret (komposisi pita kaca zig-zag anti menumpuk, navbar tanpa tumpang tindih, dan 3D Coverflow bebas loncat saat digeser).
