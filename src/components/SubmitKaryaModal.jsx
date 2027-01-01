@@ -157,12 +157,12 @@ export default function SubmitKaryaModal({
       tautanDemo: normalizedUrl,
       masalah:
         masalah.trim() ||
-        'Membantu member dan pelaku usaha menyelesaikan kebutuhan kerja lebih cepat dengan solusi siap pakai.',
-      untukSiapa: 'Member Monetin, kreator, dan pemilik UMKM yang butuh solusi praktis.',
+        'Bantu sesama member dan pemilik usaha kerja lebih cepat tanpa mulai dari nol.',
+      untukSiapa: 'Member Monetin, kreator, dan pemilik UMKM yang butuh alat kerja praktis.',
       yangDidapat: [
-        'Akses langsung ke karya atau layanan sesuai deskripsi kreator',
-        'Panduan pemakaian ringkas dalam bahasa Indonesia',
-        'Dukungan langsung dari kreator melalui ekosistem Monetin',
+        'Akses langsung ke karya atau layanan sesuai info dari kreator',
+        'Panduan pemakaian singkat dalam bahasa Indonesia',
+        'Bisa tanya langsung ke kreatornya lewat Monetin',
       ],
     };
 
@@ -211,11 +211,11 @@ export default function SubmitKaryaModal({
               KIRIMAN MEMBER · ANTREAN KURASI
             </p>
             <h2 id="modal-pajang-title" className="font-editorial text-3xl leading-tight">
-              Pajang karyamu di barisan terdepan
+              Pajang karyamu paling depan
             </h2>
             <p className="text-xs sm:text-sm mt-1" style={{ color: 'var(--text-secondary)' }}>
-              Karyamu langsung menempati Slot #1 di etalase Pajang Karyamu sambil menunggu review
-              kurator Monetin.
+              Begitu dikirim, karyamu langsung masuk Slot #1 di Pajang Karyamu sambil tunggu
+              review kurator.
             </p>
           </div>
           <button

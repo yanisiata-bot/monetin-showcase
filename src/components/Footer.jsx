@@ -40,9 +40,8 @@ export default function Footer({
                 Pajang karyamu di sini
               </h2>
               <p className="text-sm sm:text-[15px] leading-relaxed" style={{ color: 'var(--text-secondary)' }}>
-                Berbeda dari etalase pilihan kurator di atas, ruang ini khusus menampilkan karya
-                terbaru yang baru dikirim member sebelum masuk tahap kurasi. Tambahkan karyamu agar
-                langsung tampil di barisan terdepan.
+                Beda dari karya pilihan kurator di atas, tempat ini khusus buat karya baru yang
+                baru dikirim member. Kirim karyamu biar langsung tampil paling depan.
               </p>
             </div>
 

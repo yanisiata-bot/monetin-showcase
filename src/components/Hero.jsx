@@ -41,7 +41,7 @@ const SOLUTION_ITEMS = [
   },
   {
     label: 'Konten rutin',
-    hint: 'Hook, skrip & carousel editorial',
+    hint: 'Hook, skrip & ide posting rutin',
     accent: '#2DD4BF',
     orbBg: 'linear-gradient(135deg, #5EEAD4 0%, #0D9488 100%)',
     orbText: '#031A18',
@@ -153,8 +153,8 @@ export default function Hero({ searchQuery, onSearchChange }) {
           className="text-base sm:text-lg leading-relaxed max-w-xl mx-auto mb-8"
           style={{ color: 'var(--text-secondary)' }}
         >
-          Etalase karya siap pakai—mulai dari AI tools, template, kelas, hingga jasa pilihan yang
-          dirancang langsung oleh member Monetin.
+          Kumpulan AI tools, template, kelas, dan jasa buatan member Monetin yang bisa langsung
+          kamu pakai.
         </p>
 
         {/* Kolom pencarian */}

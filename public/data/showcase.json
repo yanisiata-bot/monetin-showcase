@@ -20,8 +20,8 @@
     {
       "id": "rafi-pratama",
       "nama": "Rafi Pratama",
-      "keahlian": "Arsitek Sistem Web & Katalog Bisnis",
-      "bio": "Merancang katalog web interaktif, kalkulator layanan, dan ruang kerja digital agar bisnis lokal tampil meyakinkan di ponsel.",
+      "keahlian": "Pembuat Web & Katalog Bisnis",
+      "bio": "Bikin katalog web interaktif, kalkulator harga, dan halaman web ringan biar bisnis lokal kelihatan rapi di HP.",
       "fokusSolusi": ["Web Katalog", "Kalkulator Harga", "Sistem Kerja"],
       "kontak": { "label": "Lihat Portofolio", "url": "https://monetin.ai" },
       "inisial": "RP",
@@ -31,7 +31,7 @@
       "id": "dina-hartono",
       "nama": "Dina Hartono",
       "keahlian": "Strategi Konten & Copywriting",
-      "bio": "Menyusun kerangka tulisan dan ide konten organik yang membantu kreator serta brand lokal tampil konsisten tanpa kehabisan ide.",
+      "bio": "Bantu kreator dan brand lokal rutin bikin konten organik lewat kerangka tulisan dan ide posting biar nggak bingung mulai dari mana.",
       "fokusSolusi": ["Konten Organik", "Copywriting", "Skrip Video"],
       "kontak": { "label": "Kirim Pesan", "url": "https://monetin.ai" },
       "inisial": "DH",
@@ -41,7 +41,7 @@
       "id": "bagas-wijaya",
       "nama": "YaniTech Studio",
       "keahlian": "Web Katalog Retail, AI CS & Konten UGC",
-      "bio": "Membangun katalog web terintegrasi stok toko (studi kasus Toko Pencils Line), asisten AI CS bengkel, serta konsep video UGC otomotif yang langsung siap pakai.",
+      "bio": "Bikin katalog web yang nyambung langsung ke stok toko (studi kasus Toko Pencils Line), AI CS bengkel, dan konsep video UGC otomotif.",
       "fokusSolusi": ["Web Katalog Toko", "UGC Reels", "AI CS Bengkel"],
       "kontak": { "label": "Konsultasi Proyek", "url": "https://monetin.ai" },
       "inisial": "YT",
@@ -61,7 +61,7 @@
       "id": "fajar-nugroho",
       "nama": "Fajar Nugroho",
       "keahlian": "Keuangan UMKM & Struktur Harga",
-      "bio": "Membantu usaha kecil merapikan pencatatan arus kas, perhitungan HPP, dan strategi penetapan harga yang sehat.",
+      "bio": "Bantu pemilik usaha kecil merapikan catatan kas, hitung HPP, dan tentukan harga jual yang pas.",
       "fokusSolusi": ["Arus Kas", "Perhitungan HPP", "Audit Margin"],
       "kontak": { "label": "Jadwalkan Sesi", "url": "https://monetin.ai" },
       "inisial": "FN",
@@ -72,7 +72,7 @@
     {
       "id": "katalog-pencils-line",
       "judul": "Web Katalog Toko Pencils Line",
-      "deskripsi": "Etalase web toko alat tulis & fotokopi dengan pencarian sinonim cerdas dan sinkronisasi stok real-time.",
+      "deskripsi": "Web katalog toko alat tulis & fotokopi dengan pencarian sinonim otomatis dan stok yang selalu update.",
       "kategori": "produk-digital",
       "harga": "Mulai dari Rp1.200.000",
       "kreatorId": "bagas-wijaya",
@@ -256,7 +256,7 @@
       "ctaUrl": "https://monetin.ai",
       "pratinjau": {
         "tipe": "ai_sim",
-        "label": "Contoh Transformasi Hook",
+        "label": "Contoh Perubahan Hook",
         "promptContoh": "Jualan jasa desain kemasan untuk UMKM",
         "hasilContoh": "\"Kenapa kemasan produkmu sering dilewati di rak? Biasanya bukan soal rasa, tapi 2 kesalahan warna ini.\""
       }
@@ -377,7 +377,7 @@
       "yangDidapat": [
         "5 video materi durasi 8 menit",
         "Lembar kerja bedah penawaran",
-        "Checklist sunting sebelum publikasi"
+        "Checklist cek ulang sebelum posting"
       ],
       "ctaLabel": "Mulai Belajar Gratis",
       "ctaUrl": "https://monetin.ai",
@@ -386,7 +386,7 @@
         "langkah": [
           "Tulis masalah nyata pembaca",
           "Jelaskan solusi dalam 1 kalimat",
-          "Tutup dengan ajakan aksi yang tenang"
+          "Tutup dengan ajakan yang santai, nggak maksa"
         ]
       }
     },
@@ -406,7 +406,7 @@
       "yangDidapat": [
         "30 tata letak slide siap edit (Canva & Figma)",
         "3 kombinasi palet warna editorial",
-        "Panduan hierarki teks agar mudah dipindai"
+        "Panduan atur besar-kecil tulisan biar enak dibaca"
       ],
       "ctaLabel": "Lihat & Beli Paket",
       "ctaUrl": "https://monetin.ai",
@@ -415,7 +415,7 @@
         "tab": [
           {
             "judul": "Slide Pembuka",
-            "isi": "10 gaya sampul serif + ruang bernapas lega"
+            "isi": "10 desain cover rapi yang nggak penuh sesak"
           },
           {
             "judul": "Slide Data",
@@ -456,7 +456,7 @@
     {
       "id": "audit-harga-margin",
       "judul": "Audit Harga & Struktur Margin",
-      "deskripsi": "Sesi bedah menyeluruh struktur biaya dan paket layanan agar bisnis tetap sehat saat bertumbuh.",
+      "deskripsi": "Sesi ngobrol 1-on-1 buat cek biaya, hitung ulang margin, dan rapikan paket harga biar usaha tetap untung.",
       "kategori": "jasa",
       "harga": "Mulai dari Rp500.000",
       "kreatorId": "fajar-nugroho",
@@ -571,7 +571,7 @@
       "pratinjau": {
         "tipe": "workflow",
         "langkah": [
-          "Pelanggan pindai QR di meja",
+          "Pelanggan scan QR di meja",
           "Pilih menu dan catatan gula/es",
           "Pesanan langsung masuk ke layar atau WhatsApp kasir"
         ]

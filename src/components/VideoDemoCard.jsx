@@ -55,7 +55,7 @@ export default function VideoDemoCard({ karya, kategoriNama, kreator, onSelect }
             }}
           >
             <p className="text-[10px] font-semibold uppercase tracking-[0.16em] text-emerald-300 mb-2">
-              Babak Demo
+              Isi Demo
             </p>
             <ul className="space-y-1.5">
               {videoDemo.babak.map((babak, idx) => (

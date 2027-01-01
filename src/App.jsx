@@ -674,9 +674,9 @@ export default function App() {
               {/* Section 1: Karya Unggulan */}
               <RevealSection as="section" id="section-unggulan" className="scroll-mt-20" aria-labelledby="section-unggulan">
                 <SectionHeading
-                  eyebrow="KURASI PILIHAN"
+                  eyebrow="PILIHAN KURATOR"
                   title="Karya Unggulan"
-                  subtitle="Solusi siap pakai yang paling sering direkomendasikan di komunitas."
+                  subtitle="Karya yang paling sering dicari dan dipakai bareng di komunitas."
                 />
                 <div className="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-3 gap-6">
                   {karyaUnggulan.map((karya) => (
@@ -697,9 +697,9 @@ export default function App() {
               {/* Section 2: Baru Dirilis — Layout Editorial 2x2 Simetris */}
               <RevealSection as="section" aria-labelledby="section-baru">
                 <SectionHeading
-                  eyebrow="RILIS TERKINI"
+                  eyebrow="BARU MASUK"
                   title="Baru Dirilis"
-                  subtitle="Karya terbaru yang baru saja meluncur dari studio para member."
+                  subtitle="Karya-karya baru yang baru saja diunggah para member."
                 />
                 <div className="grid grid-cols-1 lg:grid-cols-2 gap-6">
                   {karyaBaru.map((karya) => (
@@ -723,7 +723,7 @@ export default function App() {
                 <SectionHeading
                   eyebrow="LIHAT CARA KERJANYA"
                   title="Video Demo"
-                  subtitle="Arahkan kursor pada kartu untuk melihat pratinjau babak demo."
+                  subtitle="Arahkan kursor ke kartu untuk intip cuplikan isinya."
                 />
                 <div className="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-4 gap-5">
                   {karyaVideoDemo.map((karya) => (
@@ -743,7 +743,7 @@ export default function App() {
                 <SectionHeading
                   eyebrow="DI BALIK KARYA"
                   title="Kenalan dengan Kreator"
-                  subtitle="Para praktisi, desainer, dan pengembang dari ekosistem Monetin."
+                  subtitle="Orang-orang di balik karya di sini, sesama member Monetin."
                 />
                 <div className="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-3 gap-5">
                   {data.kreator.map((kreator) => (
