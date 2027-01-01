@@ -113,9 +113,9 @@ export default function Footer({
                 <span style={{ color: '#10B981' }}>IN</span>
               </span>
               <span
-                className="text-[10px] font-medium uppercase tracking-[0.2em] pl-2 border-l leading-none"
+                className="text-xs sm:text-sm font-bold uppercase tracking-[0.2em] pl-2.5 border-l leading-none"
                 style={{
-                  color: 'var(--text-muted)',
+                  color: 'var(--text-primary)',
                   borderColor: 'var(--border-subtle)',
                 }}
               >

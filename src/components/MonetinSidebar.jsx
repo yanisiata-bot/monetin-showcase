@@ -54,28 +54,41 @@ export default function MonetinSidebar({
 
   // Mobile drawer tetap jelas terbaca saat dibuka
   const mobileDrawerBg = isMonetinMode
-    ? 'rgba(11, 13, 12, 0.92)'
-    : 'rgba(250, 248, 243, 0.94)';
+    ? 'rgba(11, 13, 12, 0.94)'
+    : 'rgba(250, 248, 243, 0.96)';
 
-  // Desktop menyatu tanpa kotak/garis pemisah kaku; sedikit gradien halus hanya saat di-hover agar teks selalu terbaca
+  // Desktop menyatu tanpa kotak/garis pemisah kaku; sedikit gradien halus hanya saat di-hover agar teks selalu tajam
   const desktopSeamlessBg = isHovered
     ? isMonetinMode
-      ? 'linear-gradient(90deg, rgba(10,12,11,0.52) 0%, rgba(10,12,11,0.22) 78%, rgba(10,12,11,0) 100%)'
-      : 'linear-gradient(90deg, rgba(250,248,243,0.68) 0%, rgba(250,248,243,0.28) 78%, rgba(250,248,243,0) 100%)'
+      ? 'linear-gradient(90deg, rgba(10,12,11,0.56) 0%, rgba(10,12,11,0.24) 78%, rgba(10,12,11,0) 100%)'
+      : 'linear-gradient(90deg, rgba(250,248,243,0.72) 0%, rgba(250,248,243,0.32) 78%, rgba(250,248,243,0) 100%)'
     : 'transparent';
+
+  // Warna teks terang & kontras tinggi saat halaman baru dibuka (baik di Mode Monetin maupun Mode Terang)
+  const brightTextColor = isMonetinMode ? '#FFFFFF' : '#061A14';
+  const brightSubLabelColor = isMonetinMode ? '#E2ECE7' : '#13382D';
+  const activeAccentText = isMonetinMode ? '#34D399' : '#047857';
+  const textShadowStyle = isMonetinMode
+    ? '0 1px 10px rgba(0, 0, 0, 0.65)'
+    : '0 1px 8px rgba(250, 248, 243, 0.9)';
 
   const activePillStyle = isMonetinMode
     ? {
-        backgroundColor: 'rgba(16, 185, 129, 0.18)',
-        color: '#F3F6F4',
+        backgroundColor: 'rgba(16, 185, 129, 0.24)',
+        color: '#FFFFFF',
+        border: '1px solid rgba(52, 211, 153, 0.34)',
       }
     : {
-        backgroundColor: 'rgba(16, 185, 129, 0.15)',
-        color: '#0D2B22',
+        backgroundColor: 'rgba(16, 185, 129, 0.18)',
+        color: '#052017',
+        border: '1px solid rgba(5, 150, 105, 0.28)',
       };
 
   const renderContent = (isMobile = false) => (
-    <div className="flex flex-col h-full px-5 py-5 select-none">
+    <div
+      className="flex flex-col h-full px-5 py-5 select-none"
+      style={{ textShadow: textShadowStyle }}
+    >
       {/* Logo resmi Monetin di kiri atas */}
       <div className="flex items-center justify-between gap-2 px-1.5 mb-8">
         <button
@@ -93,7 +106,7 @@ export default function MonetinSidebar({
             className="h-7 w-auto shrink-0 transition-transform duration-300 group-hover:scale-105"
           />
           <span className="font-bold italic tracking-tight text-xl leading-none">
-            <span style={{ color: 'var(--text-primary)' }}>MONET</span>
+            <span style={{ color: brightTextColor }}>MONET</span>
             <span style={{ color: '#10B981' }}>IN</span>
           </span>
         </button>
@@ -107,7 +120,7 @@ export default function MonetinSidebar({
             className="w-8 h-8 rounded-full flex items-center justify-center border cursor-pointer"
             style={{
               borderColor: 'var(--border-subtle)',
-              color: 'var(--text-secondary)',
+              color: brightTextColor,
             }}
           >
             <svg className="w-4 h-4" fill="none" viewBox="0 0 24 24" stroke="currentColor" strokeWidth="2">
@@ -117,21 +130,21 @@ export default function MonetinSidebar({
         )}
       </div>
 
-      {/* Navigasi Utama Monetin.ai: Home, Projects, Showcase (aktif) */}
+      {/* Navigasi Utama Monetin.ai: Home, Projects, Showcase (aktif & lebih besar) */}
       <nav aria-label="Navigasi aplikasi Monetin" className="space-y-1.5">
         <a
           href="https://monetin.ai"
           target="_blank"
           rel="noopener noreferrer"
-          className="flex items-center gap-3.5 px-3 py-2.5 rounded-xl text-[14.5px] font-medium transition-colors duration-200 hover:bg-black/5 dark:hover:bg-white/5"
-          style={{ color: 'var(--text-secondary)' }}
+          className="flex items-center gap-3.5 px-3 py-2.5 rounded-xl text-[15px] font-semibold transition-colors duration-200 hover:bg-black/5 dark:hover:bg-white/10"
+          style={{ color: brightTextColor }}
         >
           <svg
-            className="w-[19px] h-[19px] shrink-0 opacity-80"
+            className="w-[20px] h-[20px] shrink-0"
             fill="none"
             viewBox="0 0 24 24"
             stroke="currentColor"
-            strokeWidth="1.8"
+            strokeWidth="2"
           >
             <path
               strokeLinecap="round"
@@ -146,15 +159,15 @@ export default function MonetinSidebar({
           href="https://monetin.ai"
           target="_blank"
           rel="noopener noreferrer"
-          className="flex items-center gap-3.5 px-3 py-2.5 rounded-xl text-[14.5px] font-medium transition-colors duration-200 hover:bg-black/5 dark:hover:bg-white/5"
-          style={{ color: 'var(--text-secondary)' }}
+          className="flex items-center gap-3.5 px-3 py-2.5 rounded-xl text-[15px] font-semibold transition-colors duration-200 hover:bg-black/5 dark:hover:bg-white/10"
+          style={{ color: brightTextColor }}
         >
           <svg
-            className="w-[19px] h-[19px] shrink-0 opacity-80"
+            className="w-[20px] h-[20px] shrink-0"
             fill="none"
             viewBox="0 0 24 24"
             stroke="currentColor"
-            strokeWidth="1.8"
+            strokeWidth="2"
           >
             <path
               strokeLinecap="round"
@@ -172,15 +185,15 @@ export default function MonetinSidebar({
             onCloseMobile?.();
           }}
           aria-current="page"
-          className="w-full flex items-center gap-3.5 px-3 py-3 rounded-xl text-[14.5px] font-semibold backdrop-blur-xs transition-all duration-200 cursor-pointer"
+          className="w-full flex items-center gap-3.5 px-3.5 py-3.5 rounded-xl text-[18px] font-bold tracking-tight backdrop-blur-xs transition-all duration-200 cursor-pointer"
           style={activePillStyle}
         >
           <svg
-            className="w-[19px] h-[19px] shrink-0"
+            className="w-[22px] h-[22px] shrink-0"
             fill="none"
             viewBox="0 0 24 24"
             stroke="#10B981"
-            strokeWidth="2"
+            strokeWidth="2.2"
           >
             <rect x="3.5" y="3.5" width="7" height="7" rx="1.6" />
             <rect x="13.5" y="3.5" width="7" height="7" rx="1.6" />
@@ -191,62 +204,62 @@ export default function MonetinSidebar({
         </button>
       </nav>
 
-      {/* Sub-navigasi: Isi showcase */}
+      {/* Sub-navigasi: Isi Showcase (lebih besar & terang) */}
       <div className="mt-8 px-1.5">
         <p
-          className="text-xs font-medium tracking-wide mb-3 px-1.5"
-          style={{ color: 'var(--text-muted)' }}
+          className="text-[14px] font-bold tracking-wide mb-3 px-1.5"
+          style={{ color: brightSubLabelColor }}
         >
-          Isi showcase
+          Isi Showcase
         </p>
 
-        <nav aria-label="Isi showcase" className="space-y-1">
+        <nav aria-label="Isi Showcase" className="space-y-1">
           <button
             type="button"
             onClick={() => handleSubClick('semua-karya')}
-            className="w-full flex items-center justify-between px-1.5 py-2 rounded-lg text-[14px] transition-colors duration-200 text-left cursor-pointer hover:opacity-100"
+            className="w-full flex items-center justify-between px-1.5 py-2 rounded-lg text-[15px] transition-colors duration-200 text-left cursor-pointer hover:opacity-100"
             style={{
-              color: activeSub === 'semua-karya' ? 'var(--accent-text)' : 'var(--text-secondary)',
-              fontWeight: activeSub === 'semua-karya' ? 600 : 400,
+              color: activeSub === 'semua-karya' ? activeAccentText : brightTextColor,
+              fontWeight: activeSub === 'semua-karya' ? 700 : 500,
             }}
           >
             <span>Semua karya</span>
             {activeSub === 'semua-karya' && (
-              <span className="w-1.5 h-1.5 rounded-full bg-emerald-500" aria-hidden="true" />
+              <span className="w-2 h-2 rounded-full bg-emerald-400" aria-hidden="true" />
             )}
           </button>
 
           <button
             type="button"
             onClick={() => handleSubClick('kreator')}
-            className="w-full flex items-center justify-between px-1.5 py-2 rounded-lg text-[14px] transition-colors duration-200 text-left cursor-pointer hover:opacity-100"
+            className="w-full flex items-center justify-between px-1.5 py-2 rounded-lg text-[15px] transition-colors duration-200 text-left cursor-pointer hover:opacity-100"
             style={{
-              color: activeSub === 'kreator' ? 'var(--accent-text)' : 'var(--text-secondary)',
-              fontWeight: activeSub === 'kreator' ? 600 : 400,
+              color: activeSub === 'kreator' ? activeAccentText : brightTextColor,
+              fontWeight: activeSub === 'kreator' ? 700 : 500,
             }}
           >
             <span>Kreator</span>
             {activeSub === 'kreator' && (
-              <span className="w-1.5 h-1.5 rounded-full bg-emerald-500" aria-hidden="true" />
+              <span className="w-2 h-2 rounded-full bg-emerald-400" aria-hidden="true" />
             )}
           </button>
 
           <button
             type="button"
             onClick={() => handleSubClick('pajang-karya')}
-            className="w-full flex items-center justify-between px-1.5 py-2 rounded-lg text-[14px] transition-colors duration-200 text-left cursor-pointer hover:opacity-100"
+            className="w-full flex items-center justify-between px-1.5 py-2 rounded-lg text-[15px] transition-colors duration-200 text-left cursor-pointer hover:opacity-100"
             style={{
-              color: activeSub === 'pajang-karya' ? 'var(--accent-text)' : 'var(--text-secondary)',
-              fontWeight: activeSub === 'pajang-karya' ? 600 : 400,
+              color: activeSub === 'pajang-karya' ? activeAccentText : brightTextColor,
+              fontWeight: activeSub === 'pajang-karya' ? 700 : 500,
             }}
           >
             <span>Pajang karya</span>
             <span
-              className="text-[10.5px] font-semibold px-2 py-0.5 rounded-full"
+              className="text-[11px] font-bold px-2 py-0.5 rounded-full"
               style={{
                 backgroundColor:
-                  activeSub === 'pajang-karya' ? 'var(--accent-soft)' : 'transparent',
-                color: activeSub === 'pajang-karya' ? 'var(--accent-text)' : 'var(--text-muted)',
+                  activeSub === 'pajang-karya' ? 'var(--accent-soft)' : 'rgba(16, 185, 129, 0.14)',
+                color: activeAccentText,
               }}
             >
               {pajangCount}/{maxPajangSlots}
@@ -257,8 +270,8 @@ export default function MonetinSidebar({
     </div>
   );
 
-  // Saat di-scroll ke bawah, sidebar desktop menjadi agak semu (0.38) agar menyatu & tidak mengganggu konten;
-  // saat kursor diarahkan ke sidebar, langsung kembali terang 100%
+  // Saat baru dibuka di bagian atas: 100% terang & tajam.
+  // Saat di-scroll ke bawah: agak semu (0.38), dan kembali terang 100% saat di-hover.
   const desktopOpacity = isScrolled && !isHovered ? 0.38 : 1;
 
   return (
@@ -270,7 +283,7 @@ export default function MonetinSidebar({
         onMouseLeave={() => setIsHovered(false)}
         onFocus={() => setIsHovered(true)}
         onBlur={() => setIsHovered(false)}
-        className="hidden lg:block fixed top-0 bottom-0 left-0 z-40 w-[228px] transition-all duration-500 ease-out"
+        className="hidden lg:block fixed top-0 bottom-0 left-0 z-40 w-[236px] transition-all duration-500 ease-out"
         style={{
           background: desktopSeamlessBg,
           opacity: desktopOpacity,
@@ -290,7 +303,7 @@ export default function MonetinSidebar({
           />
           <aside
             aria-label="Sidebar Monetin Mobile"
-            className="relative z-10 w-[248px] max-w-[82vw] h-full border-r backdrop-blur-xl shadow-2xl animate-fade-in"
+            className="relative z-10 w-[252px] max-w-[82vw] h-full border-r backdrop-blur-xl shadow-2xl animate-fade-in"
             style={{
               backgroundColor: mobileDrawerBg,
               borderColor: 'var(--border-subtle)',

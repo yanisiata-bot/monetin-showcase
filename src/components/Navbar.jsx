@@ -72,14 +72,16 @@ export default function Navbar({
             </span>
           </button>
 
-          {/* Desktop subtle breadcrumb context */}
+          {/* Desktop breadcrumb context dengan tulisan Showcase lebih besar */}
           <span
-            className="hidden lg:inline-flex items-center gap-2 text-xs font-medium tracking-wide"
-            style={{ color: 'var(--text-muted)' }}
+            className="hidden lg:inline-flex items-baseline gap-2 tracking-wide"
+            style={{ color: 'var(--text-secondary)' }}
           >
-            <span>Monetin.ai</span>
-            <span aria-hidden="true">/</span>
-            <span style={{ color: 'var(--text-secondary)' }}>Showcase</span>
+            <span className="text-xs font-medium opacity-80">Monetin.ai</span>
+            <span className="text-xs opacity-60" aria-hidden="true">/</span>
+            <span className="text-base font-bold tracking-tight" style={{ color: 'var(--text-primary)' }}>
+              Showcase
+            </span>
           </span>
         </div>
 
