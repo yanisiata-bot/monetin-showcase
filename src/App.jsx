@@ -192,15 +192,15 @@ export default function App() {
       const progress = Math.min(1, y / 520);
       if (isMobilePortrait) {
         const opacity = isMonetinMode
-          ? 0.94 - progress * 0.34
-          : 0.92 - progress * 0.36;
-        const shiftY = -Math.min(26, y * 0.022);
-        const blur = progress * 0.7;
+          ? 1 - progress * 0.18
+          : 0.98 - progress * 0.2;
+        const shiftY = -Math.min(22, y * 0.018);
+        const blur = progress * 0.35;
         el.style.opacity = opacity.toFixed(3);
         el.style.transform = `translate3d(0, ${shiftY.toFixed(1)}px, 0) scale(1)`;
         el.style.filter = isMonetinMode
-          ? `brightness(1.16) contrast(1.05) saturate(1.14) blur(${blur.toFixed(2)}px)`
-          : `saturate(1.06) contrast(1.02) blur(${blur.toFixed(2)}px)`;
+          ? `brightness(1.28) contrast(1.08) saturate(1.22) blur(${blur.toFixed(2)}px)`
+          : `saturate(1.15) contrast(1.05) blur(${blur.toFixed(2)}px)`;
         return;
       }
       const opacity = isMonetinMode
@@ -550,53 +550,63 @@ export default function App() {
             className="hidden md:block w-full h-full object-cover object-center"
           />
 
-          {/* HP Potret: bingkai pita kaca asli di sudut atas-kiri, atas-kanan, dan aksen diagonal bawah tanpa tabrakan tengah */}
+          {/* HP Potret: 3 zona pita kaca zig-zag (kiri atas -> kanan tengah -> kiri bawah) agar tegas terlihat & anti menumpuk */}
           <div className="md:hidden absolute inset-0">
-            {/* Pita sudut kiri atas */} 
+            {/* Zona 1: Pita hijau & emas di kiri atas */}
             <img
               src={ribbonSrc}
               alt=""
-              className="absolute -top-3 -left-[12%] w-[64%] h-[40vh] max-h-[330px] object-cover object-left"
+              className="absolute top-0 left-0 w-[58%] h-[42vh] max-h-[350px] object-cover object-left"
               style={{
-                opacity: isMonetinMode ? 0.88 : 0.9,
-                maskImage: 'radial-gradient(ellipse 84% 78% at 14% 18%, black 18%, rgba(0,0,0,0.5) 50%, transparent 86%)',
-                WebkitMaskImage: 'radial-gradient(ellipse 84% 78% at 14% 18%, black 18%, rgba(0,0,0,0.5) 50%, transparent 86%)',
+                opacity: 1,
+                maskImage: 'radial-gradient(ellipse 92% 86% at 16% 22%, black 42%, rgba(0,0,0,0.74) 68%, transparent 95%)',
+                WebkitMaskImage: 'radial-gradient(ellipse 92% 86% at 16% 22%, black 42%, rgba(0,0,0,0.74) 68%, transparent 95%)',
               }}
             />
 
-            {/* Pita sudut kanan atas (sedikit asimetris agar mengalir natural & tengah tetap lega) */}
+            {/* Zona 2: Pita hijau & emas di kanan tengah-atas (turun 18vh agar tidak pernah tabrakan dengan kiri atas) */}
             <img
               src={ribbonSrc}
               alt=""
-              className="absolute top-[4%] -right-[12%] w-[64%] h-[40vh] max-h-[330px] object-cover object-right"
+              className="absolute top-[18vh] right-0 w-[58%] h-[44vh] max-h-[370px] object-cover object-right"
               style={{
-                opacity: isMonetinMode ? 0.86 : 0.88,
-                maskImage: 'radial-gradient(ellipse 84% 78% at 86% 24%, black 18%, rgba(0,0,0,0.5) 50%, transparent 86%)',
-                WebkitMaskImage: 'radial-gradient(ellipse 84% 78% at 86% 24%, black 18%, rgba(0,0,0,0.5) 50%, transparent 86%)',
+                opacity: 1,
+                maskImage: 'radial-gradient(ellipse 92% 86% at 84% 38%, black 42%, rgba(0,0,0,0.74) 68%, transparent 95%)',
+                WebkitMaskImage: 'radial-gradient(ellipse 92% 86% at 84% 38%, black 42%, rgba(0,0,0,0.74) 68%, transparent 95%)',
               }}
             />
 
-            {/* Aksen pita kaca tipis di sudut kanan bawah untuk keseimbangan diagonal saat scroll */}
+            {/* Zona 3: Pita hijau & emas di kiri bawah (melengkapi alur zig-zag tanpa menumpuk di tengah) */}
             <img
               src={ribbonSrc}
               alt=""
-              className="absolute -bottom-4 -right-[10%] w-[66%] h-[32vh] max-h-[260px] object-cover object-right"
+              className="absolute bottom-0 left-0 w-[58%] h-[36vh] max-h-[310px] object-cover object-left"
               style={{
-                opacity: isMonetinMode ? 0.56 : 0.6,
-                maskImage: 'radial-gradient(ellipse 80% 76% at 86% 86%, black 14%, rgba(0,0,0,0.4) 48%, transparent 84%)',
-                WebkitMaskImage: 'radial-gradient(ellipse 80% 76% at 86% 86%, black 14%, rgba(0,0,0,0.4) 48%, transparent 84%)',
+                opacity: 0.92,
+                maskImage: 'radial-gradient(ellipse 90% 84% at 16% 82%, black 38%, rgba(0,0,0,0.7) 66%, transparent 94%)',
+                WebkitMaskImage: 'radial-gradient(ellipse 90% 84% at 16% 82%, black 38%, rgba(0,0,0,0.7) 66%, transparent 94%)',
               }}
             />
           </div>
         </div>
 
-        {/* Vignette halus di tengah agar judul & kartu tetap tajam di semua ukuran layar */}
+        {/* Vignette khusus desktop/tablet agar pita di tepi HP potret tidak ikut meredup */}
         <div
-          className="absolute inset-0 transition-all duration-300"
+          className="hidden md:block absolute inset-0 transition-all duration-300"
           style={{
             background: isMonetinMode
-              ? 'radial-gradient(ellipse 58% 68% at 50% 45%, rgba(10,10,10,0.52) 0%, rgba(10,10,10,0.16) 68%, transparent 100%)'
-              : 'radial-gradient(ellipse 58% 68% at 50% 45%, rgba(250,248,243,0.62) 0%, rgba(250,248,243,0.18) 68%, transparent 100%)',
+              ? 'radial-gradient(ellipse 52% 72% at 50% 45%, rgba(10,10,10,0.48) 0%, rgba(10,10,10,0.16) 68%, transparent 100%)'
+              : 'radial-gradient(ellipse 52% 72% at 50% 45%, rgba(250,248,243,0.62) 0%, rgba(250,248,243,0.18) 68%, transparent 100%)',
+          }}
+        />
+
+        {/* Vignette super sempit di tengah HP potret agar teks tajam sementara pita kiri-kanan tetap hidup */}
+        <div
+          className="md:hidden absolute inset-0 transition-all duration-300"
+          style={{
+            background: isMonetinMode
+              ? 'radial-gradient(ellipse 40% 48% at 50% 44%, rgba(10,10,10,0.34) 0%, rgba(10,10,10,0.08) 66%, transparent 100%)'
+              : 'radial-gradient(ellipse 40% 48% at 50% 44%, rgba(250,248,243,0.42) 0%, rgba(250,248,243,0.1) 66%, transparent 100%)',
           }}
         />
       </div>
