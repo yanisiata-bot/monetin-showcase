@@ -144,9 +144,13 @@ export default function SubmitKaryaModal({
       kategori,
       harga: cleanHarga,
       kreatorId,
-      badge: 'Baru Dipajang',
+      namaKreator: cleanKreator,
+      peranKreator: keahlian.trim() || 'Kreator Member Monetin',
+      warnaKreator: ACCENT_BY_CATEGORY[kategori] || '#0D2B22',
+      badge: 'Menunggu Kurasi',
       unggulan: false,
-      baruDirilis: true,
+      baruDirilis: false,
+      isSubmission: true,
       isUserSubmitted: true,
       aksen: ACCENT_BY_CATEGORY[kategori] || '#0D2B22',
       gambarPratinjau: gambarPratinjau || '',
@@ -204,13 +208,14 @@ export default function SubmitKaryaModal({
               className="text-[11px] font-semibold uppercase tracking-[0.18em] mb-1"
               style={{ color: 'var(--accent-text)' }}
             >
-              ETALASE MEMBER MONETIN
+              KIRIMAN MEMBER · ANTREAN KURASI
             </p>
             <h2 id="modal-pajang-title" className="font-editorial text-3xl leading-tight">
               Pajang karyamu di barisan terdepan
             </h2>
             <p className="text-xs sm:text-sm mt-1" style={{ color: 'var(--text-secondary)' }}>
-              Setelah dikirim, karyamu langsung tampil di kartu paling depan pada etalase geser.
+              Karyamu langsung menempati Slot #1 di etalase Pajang Karyamu sambil menunggu review
+              kurator Monetin.
             </p>
           </div>
           <button

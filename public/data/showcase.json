@@ -482,5 +482,131 @@
         ]
       }
     }
+  ],
+  "kirimanMember": [
+    {
+      "id": "kiriman-bot-jadwal-salon",
+      "judul": "Bot Pengingat Jadwal Salon & Barbershop",
+      "deskripsi": "Kirim pengingat jadwal potong rambut H-1 via WhatsApp agar kursi tidak kosong mendadak.",
+      "kategori": "ai-tools",
+      "harga": "Mulai dari Rp175.000",
+      "kreatorId": "member-bima-santoso",
+      "namaKreator": "Bima Santoso",
+      "peranKreator": "Automation Builder · Bandung",
+      "warnaKreator": "#0F5132",
+      "badge": "Menunggu Kurasi",
+      "isSubmission": true,
+      "aksen": "#0F5132",
+      "masalah": "Pelanggan sering lupa jadwal booking sehingga slot layanan terbuang percuma di jam ramai.",
+      "untukSiapa": "Pemilik barbershop, salon, dan studio perawatan yang masih mencatat jadwal manual.",
+      "yangDidapat": [
+        "Alur pengingat WhatsApp otomatis H-1 dan H-2 jam",
+        "Template konfirmasi datang atau geser jadwal",
+        "Panduan pasang mandiri kurang dari 20 menit"
+      ],
+      "ctaLabel": "Lihat Detail Kiriman",
+      "ctaUrl": "https://monetin.ai",
+      "pratinjau": {
+        "tipe": "workflow",
+        "langkah": [
+          "Pelanggan pilih jam layanan di formulir singkat",
+          "Sistem kirim pengingat otomatis H-1 via WhatsApp",
+          "Slot kosong langsung terisi bila ada perubahan jadwal"
+        ]
+      }
+    },
+    {
+      "id": "kiriman-template-invoice-freelance",
+      "judul": "Paket Invoice & Kontrak Kilat Freelancer",
+      "deskripsi": "Template penawaran, kontrak kerja, dan tagihan otomatis siap kirim untuk pekerja lepas.",
+      "kategori": "template",
+      "harga": "Gratis",
+      "kreatorId": "member-aulia-rahmawati",
+      "namaKreator": "Aulia Rahmawati",
+      "peranKreator": "Desainer Sistem Dokumen · Yogyakarta",
+      "warnaKreator": "#1D4ED8",
+      "badge": "Kiriman Baru",
+      "isSubmission": true,
+      "aksen": "#1E3A5F",
+      "masalah": "Banyak freelancer menunda kirim penawaran dan tagihan karena belum punya format dokumen yang rapi.",
+      "untukSiapa": "Desainer, penulis, developer, dan konsultan mandiri yang melayani klien proyekan.",
+      "yangDidapat": [
+        "Template penawaran & ruang lingkup kerja",
+        "Format invoice otomatis hitung DP dan pelunasan",
+        "Checklist serah terima proyek"
+      ],
+      "ctaLabel": "Lihat Detail Kiriman",
+      "ctaUrl": "https://monetin.ai",
+      "pratinjau": {
+        "tipe": "workflow",
+        "langkah": [
+          "Isi nama klien dan daftar pekerjaan",
+          "Ekspor penawaran & invoice PDF satu klik",
+          "Pantau status DP dan pelunasan di satu lembar"
+        ]
+      }
+    },
+    {
+      "id": "kiriman-katalog-kafe-qr",
+      "judul": "Menu Digital QR & Pesan Meja Kafe",
+      "deskripsi": "Halaman menu ringan untuk kedai kopi dengan tombol pesan cepat langsung ke kasir.",
+      "kategori": "produk-digital",
+      "harga": "Mulai dari Rp249.000",
+      "kreatorId": "member-reza-mahendra",
+      "namaKreator": "Reza Mahendra",
+      "peranKreator": "Web Maker UMKM · Surabaya",
+      "warnaKreator": "#115E59",
+      "badge": "Menunggu Kurasi",
+      "isSubmission": true,
+      "aksen": "#115E59",
+      "masalah": "Menu cetak cepat rusak saat harga berubah dan antrean kasir menumpuk di jam makan siang.",
+      "untukSiapa": "Pemilik kedai kopi, warung makan modern, dan usaha kuliner skala lokal.",
+      "yangDidapat": [
+        "Template web menu cepat dibuka di ponsel",
+        "Update harga & stok menu dari 1 file data",
+        "File poster QR meja siap cetak"
+      ],
+      "ctaLabel": "Lihat Detail Kiriman",
+      "ctaUrl": "https://monetin.ai",
+      "pratinjau": {
+        "tipe": "workflow",
+        "langkah": [
+          "Pelanggan pindai QR di meja",
+          "Pilih menu dan catatan gula/es",
+          "Pesanan langsung masuk ke layar atau WhatsApp kasir"
+        ]
+      }
+    },
+    {
+      "id": "kiriman-jasa-landing-umkm",
+      "judul": "Jasa Rombak Landing Page 48 Jam",
+      "deskripsi": "Perbaikan struktur teks, alur tombol WhatsApp, dan tampilan mobile halaman jualanmu.",
+      "kategori": "jasa",
+      "harga": "Mulai dari Rp450.000",
+      "kreatorId": "member-hana-kartika",
+      "namaKreator": "Hana Kartika",
+      "peranKreator": "Conversion Designer · Bekasi",
+      "warnaKreator": "#3F6212",
+      "badge": "Kiriman Baru",
+      "isSubmission": true,
+      "aksen": "#3F6212",
+      "masalah": "Pengunjung datang dari iklan tetapi langsung keluar karena pesan utama halaman tidak jelas di layar HP.",
+      "untukSiapa": "Pemilik produk digital, kursus, dan jasa lokal yang ingin merapikan halaman penawaran.",
+      "yangDidapat": [
+        "Audit singkat halaman lama dalam bentuk catatan poin",
+        "Rombak layout & struktur copywriting 1 halaman",
+        "1 kali revisi sebelum tayang"
+      ],
+      "ctaLabel": "Lihat Detail Kiriman",
+      "ctaUrl": "https://monetin.ai",
+      "pratinjau": {
+        "tipe": "workflow",
+        "langkah": [
+          "Kirim tautan halaman yang ingin diperbaiki",
+          "Penyusunan ulang struktur pesan dan tombol aksi",
+          "Serah terima halaman siap pakai dalam 48 jam"
+        ]
+      }
+    }
   ]
 }

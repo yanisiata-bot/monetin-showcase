@@ -3,6 +3,7 @@ import PajangKaryaCarousel from './PajangKaryaCarousel.jsx';
 
 export default function Footer({
   karyaList = [],
+  maxSlots = 8,
   categoryMap = {},
   creatorMap = {},
   onSelectKarya,
@@ -33,18 +34,31 @@ export default function Footer({
                 className="text-[11px] font-semibold uppercase tracking-[0.18em] mb-2"
                 style={{ color: 'var(--accent-text)' }}
               >
-                UNTUK MEMBER MONETIN
+                KIRIMAN MEMBER BARU · ANTREAN KURASI
               </p>
               <h2 className="font-editorial text-3xl sm:text-4xl leading-tight mb-2">
                 Pajang karyamu di sini
               </h2>
               <p className="text-sm sm:text-[15px] leading-relaxed" style={{ color: 'var(--text-secondary)' }}>
-                Geser kartu ke kiri atau kanan untuk melihat karya member, atau tambahkan karyamu
-                sendiri—setiap karya baru langsung tampil di barisan paling depan.
+                Berbeda dari etalase pilihan kurator di atas, ruang ini khusus menampilkan karya
+                terbaru yang baru dikirim member sebelum masuk tahap kurasi. Tambahkan karyamu agar
+                langsung tampil di barisan terdepan.
               </p>
             </div>
 
             <div className="flex items-center gap-2.5 shrink-0 flex-wrap">
+              <span
+                className="inline-flex items-center gap-1.5 rounded-full px-3.5 py-2 text-xs font-semibold border"
+                style={{
+                  backgroundColor: 'var(--accent-soft)',
+                  borderColor: 'var(--accent)',
+                  color: 'var(--accent-text)',
+                }}
+              >
+                <span className="w-1.5 h-1.5 rounded-full bg-emerald-500" aria-hidden="true" />
+                {karyaList.length} / {maxSlots} slot terisi
+              </span>
+
               <button
                 type="button"
                 onClick={onOpenSubmitModal}
@@ -76,12 +90,14 @@ export default function Footer({
             </div>
           </div>
 
-          {/* 3D Coverflow Carousel (karya terbaru di posisi terdepan) */}
+          {/* 3D Coverflow Carousel (khusus kiriman member baru, maksimal 8 slot) */}
           <PajangKaryaCarousel
             items={karyaList}
+            maxSlots={maxSlots}
             categoryMap={categoryMap}
             creatorMap={creatorMap}
             onSelectKarya={onSelectKarya}
+            onOpenSubmitModal={onOpenSubmitModal}
             onDeleteUserKarya={onDeleteUserKarya}
             focusTrigger={carouselFocusTrigger}
           />

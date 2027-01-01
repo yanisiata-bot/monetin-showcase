@@ -11,9 +11,11 @@ import CreatorMark from './CreatorMark.jsx';
  */
 export default function PajangKaryaCarousel({
   items = [],
+  maxSlots = 8,
   categoryMap = {},
   creatorMap = {},
   onSelectKarya,
+  onOpenSubmitModal,
   onDeleteUserKarya,
   focusTrigger = 0,
 }) {
@@ -52,9 +54,21 @@ export default function PajangKaryaCarousel({
 
   if (!items.length) return null;
 
+  const resolveKreator = (item) =>
+    creatorMap[item.kreatorId] ||
+    (item.namaKreator
+      ? {
+          id: item.kreatorId,
+          nama: item.namaKreator,
+          keahlian: item.peranKreator || 'Member Monetin',
+          warna: item.warnaKreator || item.aksen || '#0D2B22',
+        }
+      : null);
+
   const total = items.length;
+  const emptySlotsCount = Math.max(0, maxSlots - total);
   const activeItem = items[activeIndex] || items[0];
-  const activeKreator = creatorMap[activeItem.kreatorId];
+  const activeKreator = resolveKreator(activeItem);
 
   const goPrev = () => {
     setActiveIndex((prev) => (prev - 1 + total) % total);
@@ -156,7 +170,7 @@ export default function PajangKaryaCarousel({
             if (absOffset > 2) return null;
 
             const isCenter = offset === 0;
-            const kreator = creatorMap[item.kreatorId];
+            const kreator = resolveKreator(item);
             const kategoriNama = categoryMap[item.kategori] || item.kategori;
 
             // Geometri 3D mirip coverflow: tengah penuh, samping mengecil & miring halus
@@ -365,12 +379,12 @@ export default function PajangKaryaCarousel({
             color: 'var(--text-muted)',
           }}
         >
-          {activeIndex + 1} / {total}
+          Slot #{activeIndex + 1} · {total}/{maxSlots} terisi
           {activeKreator ? ` · ${activeKreator.nama}` : ''}
         </span>
       </div>
 
-      {/* Strip thumbnail mini di bawah untuk lompat langsung ke kartu mana saja */}
+      {/* Strip 8 slot di bawah: karya terisi + slot kosong interaktif */}
       <div className="mt-5 flex items-center gap-2.5 overflow-x-auto no-scrollbar pb-1 px-1">
         {items.map((item, idx) => {
           const isActive = idx === activeIndex;
@@ -383,10 +397,10 @@ export default function PajangKaryaCarousel({
               }}
               type="button"
               onClick={() => setActiveIndex(idx)}
-              aria-label={`Pilih karya ${item.judul}`}
+              aria-label={`Pilih slot ${idx + 1}: ${item.judul}`}
               aria-current={isActive ? 'true' : undefined}
               className={`shrink-0 w-[124px] sm:w-[138px] rounded-xl overflow-hidden border text-left transition-all duration-200 cursor-pointer ${
-                isActive ? 'scale-[1.03]' : 'opacity-65 hover:opacity-95'
+                isActive ? 'scale-[1.03]' : 'opacity-70 hover:opacity-100'
               }`}
               style={{
                 backgroundColor: 'var(--bg-surface)',
@@ -409,7 +423,7 @@ export default function PajangKaryaCarousel({
                     }}
                   >
                     <span className="text-[8px] font-semibold uppercase tracking-wider text-emerald-300 truncate">
-                      {item.isUserSubmitted ? '✦ Baru' : kategoriNama}
+                      #{idx + 1} · {item.isUserSubmitted ? '✦ Baru' : kategoriNama}
                     </span>
                     <span className="text-[9px] font-medium text-white/90 truncate">
                       {item.harga}
@@ -425,6 +439,35 @@ export default function PajangKaryaCarousel({
                   {item.judul}
                 </p>
               </div>
+            </button>
+          );
+        })}
+
+        {Array.from({ length: emptySlotsCount }).map((_, idx) => {
+          const slotNumber = total + idx + 1;
+          return (
+            <button
+              key={`empty-slot-${slotNumber}`}
+              type="button"
+              onClick={onOpenSubmitModal}
+              aria-label={`Isi slot kosong nomor ${slotNumber}`}
+              className="shrink-0 w-[124px] sm:w-[138px] h-[86px] rounded-xl border border-dashed flex flex-col items-center justify-center gap-1 px-2 text-center transition-all duration-200 hover:-translate-y-0.5 cursor-pointer"
+              style={{
+                backgroundColor: 'var(--bg-surface-subtle)',
+                borderColor: 'var(--border-strong)',
+                color: 'var(--text-muted)',
+              }}
+            >
+              <span
+                className="w-5 h-5 rounded-full flex items-center justify-center text-xs font-bold"
+                style={{ backgroundColor: 'var(--accent-soft)', color: 'var(--accent-text)' }}
+              >
+                +
+              </span>
+              <span className="text-[10px] font-semibold" style={{ color: 'var(--text-secondary)' }}>
+                Slot #{slotNumber} Kosong
+              </span>
+              <span className="text-[9px] opacity-80">Klik untuk pajang</span>
             </button>
           );
         })}

@@ -121,8 +121,10 @@ function SectionHeading({ eyebrow, title, subtitle }) {
   );
 }
 
+const MAX_PAJANG_SLOTS = 8;
+
 export default function App() {
-  const [data, setData] = useState({ kategori: [], kreator: [], karya: [] });
+  const [data, setData] = useState({ kategori: [], kreator: [], karya: [], kirimanMember: [] });
   const [loading, setLoading] = useState(true);
   const [error, setError] = useState('');
 
@@ -244,6 +246,7 @@ export default function App() {
             kategori: Array.isArray(json.kategori) ? json.kategori : [],
             kreator: Array.isArray(json.kreator) ? json.kreator : [],
             karya: Array.isArray(json.karya) ? json.karya : [],
+            kirimanMember: Array.isArray(json.kirimanMember) ? json.kirimanMember : [],
           });
           setError('');
         }
@@ -261,9 +264,36 @@ export default function App() {
     };
   }, []);
 
-  // Karya yang baru ditambahkan member selalu diindeks paling depan (index 0)
-  const allKarya = useMemo(() => [...userKarya, ...data.karya], [userKarya, data.karya]);
-  const allKreator = useMemo(() => [...userKreator, ...data.kreator], [userKreator, data.kreator]);
+  // Etalase Pajang Karyamu terpisah dari etalase kurasi di atas (maksimal 8 slot, karya baru selalu di Slot #1)
+  const pajangKaryaList = useMemo(
+    () => [...userKarya, ...data.kirimanMember].slice(0, MAX_PAJANG_SLOTS),
+    [userKarya, data.kirimanMember]
+  );
+
+  // Gabungan hanya untuk pencarian detail hash/modal
+  const allKaryaForLookup = useMemo(
+    () => [...pajangKaryaList, ...data.karya],
+    [pajangKaryaList, data.karya]
+  );
+
+  const submissionKreator = useMemo(
+    () =>
+      data.kirimanMember.map((item) => ({
+        id: item.kreatorId,
+        nama: item.namaKreator || 'Member Monetin',
+        keahlian: item.peranKreator || 'Member Monetin',
+        kota: 'Indonesia',
+        warna: item.warnaKreator || item.aksen || '#0D2B22',
+        bio: `${item.namaKreator || 'Member Monetin'} mengirimkan karya baru ke etalase Pajang Karyamu untuk ditinjau kurator Monetin.`,
+        fokusSolusi: [item.judul],
+      })),
+    [data.kirimanMember]
+  );
+
+  const allKreator = useMemo(
+    () => [...userKreator, ...submissionKreator, ...data.kreator],
+    [userKreator, submissionKreator, data.kreator]
+  );
 
   const handleAddUserKarya = (newKarya, newKreator) => {
     setUserKarya((prev) => {
@@ -318,34 +348,35 @@ export default function App() {
     return map;
   }, [allKreator]);
 
+  // Hitung jumlah karya kurasi per kreator (terpisah dari kiriman member di Pajang Karyamu)
   const creatorWorkCount = useMemo(() => {
     const counts = {};
-    allKarya.forEach((item) => {
+    data.karya.forEach((item) => {
       counts[item.kreatorId] = (counts[item.kreatorId] || 0) + 1;
     });
     return counts;
-  }, [allKarya]);
+  }, [data.karya]);
 
   const isDefaultHome = activeCategory === 'unggulan' && !searchQuery.trim();
   const isProblemChipActive = PROBLEM_CHIPS.includes(searchQuery.trim().toLowerCase());
 
   const karyaUnggulan = useMemo(
-    () => allKarya.filter((item) => item.unggulan),
-    [allKarya]
+    () => data.karya.filter((item) => item.unggulan),
+    [data.karya]
   );
 
   const karyaBaru = useMemo(
-    () => allKarya.filter((item) => item.baruDirilis),
-    [allKarya]
+    () => data.karya.filter((item) => item.baruDirilis),
+    [data.karya]
   );
 
   const karyaVideoDemo = useMemo(
-    () => allKarya.filter((item) => Boolean(item.videoDemo)),
-    [allKarya]
+    () => data.karya.filter((item) => Boolean(item.videoDemo)),
+    [data.karya]
   );
 
   const filteredKarya = useMemo(() => {
-    return allKarya.filter((item) => {
+    return data.karya.filter((item) => {
       const matchesCat =
         activeCategory === 'unggulan' ? true : item.kategori === activeCategory;
       if (!matchesCat) return false;
@@ -356,14 +387,14 @@ export default function App() {
         searchQuery
       );
     });
-  }, [allKarya, activeCategory, searchQuery, creatorMap, categoryMap]);
+  }, [data.karya, activeCategory, searchQuery, creatorMap, categoryMap]);
 
   const comparedKarya = useMemo(
     () =>
       compareIds
-        .map((id) => allKarya.find((item) => item.id === id))
+        .map((id) => data.karya.find((item) => item.id === id))
         .filter(Boolean),
-    [compareIds, allKarya]
+    [compareIds, data.karya]
   );
 
   const handleToggleCompare = (id) => {
@@ -407,7 +438,7 @@ export default function App() {
       }
 
       if (route === 'karya' && id) {
-        const found = allKarya.find((item) => item.id === id);
+        const found = allKaryaForLookup.find((item) => item.id === id);
         if (found) {
           setSelectedKreator(null);
           setSelectedKarya(found);
@@ -434,7 +465,7 @@ export default function App() {
     syncFromHash();
     window.addEventListener('hashchange', syncFromHash);
     return () => window.removeEventListener('hashchange', syncFromHash);
-  }, [loading, data.kategori, allKarya, allKreator]);
+  }, [loading, data.kategori, allKaryaForLookup, allKreator]);
 
   const handleSelectCategory = (catId) => {
     setActiveCategory(catId);
@@ -799,10 +830,11 @@ export default function App() {
           )}
         </main>
 
-        {/* Footer dengan panggung Coverflow Pajang Karyamu */}
+        {/* Footer dengan panggung Coverflow Pajang Karyamu (khusus kiriman baru, 4/8 slot awal) */}
         <RevealSection>
           <Footer
-            karyaList={allKarya}
+            karyaList={pajangKaryaList}
+            maxSlots={MAX_PAJANG_SLOTS}
             categoryMap={categoryMap}
             creatorMap={creatorMap}
             onSelectKarya={handleOpenKarya}
@@ -1057,7 +1089,7 @@ export default function App() {
         kreator={selectedKarya ? creatorMap[selectedKarya.kreatorId] : null}
         otherWorks={
           selectedKarya
-            ? allKarya.filter(
+            ? allKaryaForLookup.filter(
                 (item) => item.kreatorId === selectedKarya.kreatorId && item.id !== selectedKarya.id
               )
             : []
@@ -1075,7 +1107,7 @@ export default function App() {
         kreator={selectedKreator}
         karyaList={
           selectedKreator
-            ? allKarya.filter((item) => item.kreatorId === selectedKreator.id)
+            ? allKaryaForLookup.filter((item) => item.kreatorId === selectedKreator.id)
             : []
         }
         categoryMap={categoryMap}
