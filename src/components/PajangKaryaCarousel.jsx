@@ -22,7 +22,9 @@ export default function PajangKaryaCarousel({
   const [activeIndex, setActiveIndex] = useState(0);
   const pointerStartX = useRef(null);
   const pointerMoved = useRef(false);
+  const stripRef = useRef(null);
   const thumbRefs = useRef([]);
+  const isFirstMount = useRef(true);
 
   // Saat ada karya baru ditambahkan, langsung lompat ke posisi terdepan (index 0)
   useEffect(() => {
@@ -40,16 +42,21 @@ export default function PajangKaryaCarousel({
     }
   }, [items.length, activeIndex]);
 
-  // Auto-scroll thumbnail dock agar kartu aktif tetap terlihat nyaman di tengah strip
+  // Geser strip thumbnail secara horizontal saja (tanpa scrollIntoView agar scroll halaman tidak loncat)
   useEffect(() => {
-    const thumbEl = thumbRefs.current[activeIndex];
-    if (thumbEl && typeof thumbEl.scrollIntoView === 'function') {
-      thumbEl.scrollIntoView({
-        behavior: 'smooth',
-        inline: 'center',
-        block: 'nearest',
-      });
+    if (isFirstMount.current) {
+      isFirstMount.current = false;
+      return;
     }
+    const strip = stripRef.current;
+    const thumbEl = thumbRefs.current[activeIndex];
+    if (!strip || !thumbEl) return;
+    const targetLeft =
+      thumbEl.offsetLeft - strip.clientWidth / 2 + thumbEl.clientWidth / 2;
+    strip.scrollTo({
+      left: Math.max(0, targetLeft),
+      behavior: 'smooth',
+    });
   }, [activeIndex]);
 
   if (!items.length) return null;
@@ -133,7 +140,7 @@ export default function PajangKaryaCarousel({
     >
       {/* Panggung 3D Coverflow */}
       <div
-        className="relative w-full h-[355px] sm:h-[395px] flex items-center justify-center overflow-hidden touch-pan-y"
+        className="relative w-full h-[395px] sm:h-[445px] py-4 flex items-center justify-center overflow-x-clip overflow-y-visible touch-pan-y"
         style={{ perspective: '1250px' }}
         onPointerDown={handlePointerDown}
         onPointerMove={handlePointerMove}
@@ -386,7 +393,10 @@ export default function PajangKaryaCarousel({
       </div>
 
       {/* Strip 8 slot di bawah: karya terisi + slot kosong interaktif */}
-      <div className="mt-5 flex items-center gap-2.5 overflow-x-auto no-scrollbar pb-1 px-1">
+      <div
+        ref={stripRef}
+        className="mt-5 flex items-center gap-2.5 overflow-x-auto no-scrollbar pb-1 px-1"
+      >
         {items.map((item, idx) => {
           const isActive = idx === activeIndex;
           const kategoriNama = categoryMap[item.kategori] || item.kategori;

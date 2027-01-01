@@ -28,7 +28,7 @@ export default function Footer({
           }}
         >
           {/* Header & Tombol Tambah Karya */}
-          <div className="flex flex-col md:flex-row md:items-end md:justify-between gap-5 mb-6">
+          <div className="flex flex-col lg:flex-row lg:items-end lg:justify-between gap-5 mb-6">
             <div className="max-w-2xl">
               <p
                 className="text-[11px] font-semibold uppercase tracking-[0.18em] mb-2"
