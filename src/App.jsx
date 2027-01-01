@@ -182,13 +182,21 @@ export default function App() {
 
   const ribbonSrc = isMonetinMode ? '/hero-atelier.jpg' : '/hero-atelier-light.jpg';
 
-  // Satu latar pita kaca tunggal (terang & gelap, potret & lanskap) menyatu dari Hero sampai Footer
+  // Latar pita kaca untuk desktop/tablet dan aura ambient halus untuk HP potret
   useEffect(() => {
     const updateRibbon = () => {
       const el = globalRibbonRef.current;
       if (!el) return;
+      const isMobilePortrait = window.innerWidth < 768;
       const y = window.scrollY || 0;
       const progress = Math.min(1, y / 520);
+      if (isMobilePortrait) {
+        const opacity = 1 - progress * 0.22;
+        el.style.opacity = opacity.toFixed(3);
+        el.style.transform = 'translate3d(0, 0px, 0) scale(1)';
+        el.style.filter = 'none';
+        return;
+      }
       const opacity = isMonetinMode
         ? 0.98 - progress * 0.24
         : 0.95 - progress * 0.36;
@@ -203,7 +211,11 @@ export default function App() {
     };
     updateRibbon();
     window.addEventListener('scroll', updateRibbon, { passive: true });
-    return () => window.removeEventListener('scroll', updateRibbon);
+    window.addEventListener('resize', updateRibbon, { passive: true });
+    return () => {
+      window.removeEventListener('scroll', updateRibbon);
+      window.removeEventListener('resize', updateRibbon);
+    };
   }, [isMonetinMode]);
 
   // Sync theme to document root
@@ -532,30 +544,20 @@ export default function App() {
             className="hidden md:block w-full h-full object-cover object-center"
           />
 
-          {/* HP Potret: kunci tepi kiri & kanan pita dengan fade halus tanpa sambungan tengah */}
-          <img
-            src={ribbonSrc}
-            alt=""
-            className="md:hidden absolute inset-y-0 left-0 w-[50%] h-full object-cover object-left opacity-80"
+          {/* HP Potret: ganti pita bertumpuk dengan aura ambient emerald & emas tipis yang bersih */}
+          <div
+            className="md:hidden absolute inset-0"
             style={{
-              maskImage: 'linear-gradient(to right, black 18%, rgba(0,0,0,0.42) 56%, transparent 98%)',
-              WebkitMaskImage: 'linear-gradient(to right, black 18%, rgba(0,0,0,0.42) 56%, transparent 98%)',
-            }}
-          />
-          <img
-            src={ribbonSrc}
-            alt=""
-            className="md:hidden absolute inset-y-0 right-0 w-[50%] h-full object-cover object-right opacity-80"
-            style={{
-              maskImage: 'linear-gradient(to left, black 18%, rgba(0,0,0,0.42) 56%, transparent 98%)',
-              WebkitMaskImage: 'linear-gradient(to left, black 18%, rgba(0,0,0,0.42) 56%, transparent 98%)',
+              background: isMonetinMode
+                ? 'radial-gradient(circle 260px at 14% 8%, rgba(16,185,129,0.16) 0%, rgba(16,185,129,0.04) 48%, transparent 74%), radial-gradient(circle 240px at 88% 82%, rgba(212,163,89,0.12) 0%, rgba(212,163,89,0.03) 48%, transparent 74%)'
+                : 'radial-gradient(circle 280px at 14% 8%, rgba(16,185,129,0.11) 0%, rgba(16,185,129,0.03) 48%, transparent 76%), radial-gradient(circle 260px at 88% 82%, rgba(212,163,89,0.12) 0%, rgba(212,163,89,0.03) 48%, transparent 76%)',
             }}
           />
         </div>
 
-        {/* Vignette halus hanya di tengah agar teks & kartu tetap tajam, tepi kiri-kanan pita tetap hidup */}
+        {/* Vignette halus untuk desktop/tablet agar teks & kartu tetap tajam, tepi pita tetap hidup */}
         <div
-          className="absolute inset-0 transition-all duration-300"
+          className="hidden md:block absolute inset-0 transition-all duration-300"
           style={{
             background: isMonetinMode
               ? 'radial-gradient(ellipse 52% 72% at 50% 45%, rgba(10,10,10,0.48) 0%, rgba(10,10,10,0.16) 68%, transparent 100%)'

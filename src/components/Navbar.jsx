@@ -36,14 +36,14 @@ export default function Navbar({
           : '1px solid transparent',
       }}
     >
-      <div className="max-w-6xl mx-auto px-4 sm:px-6 lg:px-8 h-16 flex items-center justify-between gap-3">
+      <div className="max-w-6xl mx-auto px-3.5 sm:px-6 lg:px-8 h-16 flex items-center justify-between gap-2 sm:gap-3">
         {/* Mobile/Tablet: Tombol menu drawer + Logo Monetin (Desktop pakai logo di Sidebar kiri) */}
-        <div className="flex items-center gap-2.5 min-w-0">
+        <div className="flex items-center gap-2 sm:gap-2.5 min-w-0 shrink-0">
           <button
             type="button"
             onClick={onOpenMobileSidebar}
             aria-label="Buka menu sidebar Monetin"
-            className="lg:hidden w-9 h-9 rounded-xl flex items-center justify-center border cursor-pointer backdrop-blur-xs"
+            className="lg:hidden shrink-0 w-9 h-9 rounded-xl flex items-center justify-center border cursor-pointer backdrop-blur-xs"
             style={{
               backgroundColor: 'var(--bg-glass)',
               borderColor: 'var(--border-subtle)',
@@ -58,7 +58,7 @@ export default function Navbar({
           <button
             type="button"
             onClick={onGoHome}
-            className="lg:hidden group inline-flex items-center gap-2 text-left focus:outline-none cursor-pointer min-w-0"
+            className="lg:hidden group inline-flex items-center gap-1.5 sm:gap-2 text-left focus:outline-none cursor-pointer shrink-0"
             aria-label="Monetin Showcase — Kembali ke Beranda"
           >
             <img
@@ -66,7 +66,7 @@ export default function Navbar({
               alt="Monetin"
               className="h-6 w-auto shrink-0 transition-transform duration-300 group-hover:scale-105"
             />
-            <span className="font-bold italic tracking-tight text-lg leading-none">
+            <span className="font-bold italic tracking-tight text-base sm:text-lg leading-none whitespace-nowrap">
               <span style={{ color: 'var(--text-primary)' }}>MONET</span>
               <span style={{ color: '#10B981' }}>IN</span>
             </span>
@@ -86,11 +86,11 @@ export default function Navbar({
         </div>
 
         {/* Right navigation & theme toggle */}
-        <nav className="flex items-center gap-3 sm:gap-5 shrink-0" aria-label="Navigasi utama">
+        <nav className="flex items-center gap-2.5 sm:gap-5 shrink-0" aria-label="Navigasi utama">
           <button
             type="button"
             onClick={onGoHome}
-            className="text-sm font-medium transition-colors duration-200 cursor-pointer hover:opacity-80"
+            className="hidden sm:inline-flex text-sm font-medium transition-colors duration-200 cursor-pointer hover:opacity-80 whitespace-nowrap"
             style={{
               color: isFiltered ? 'var(--accent-text)' : 'var(--text-secondary)',
             }}
